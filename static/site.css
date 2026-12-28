@@ -635,10 +635,11 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 @media (max-width:980px){.fx-light{display:none}.hero-figure::before{inset:14% 10% 0}}
 @media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-top{display:none!important}}
 
-/* the home boss: big and looming. Its box is a third taller than the hero and sunk below it, so the feet go into the mist */
+/* the home boss: the whole boss, as big as the hero allows. Its box runs from under the menu to the ground, and the picture
+   is cropped tight to the model, so a tall boss fills the height and a wide one fills the width. Nothing is cut off */
 @media (min-width:901px){
-  .hero-figure{height:132%;bottom:-27%;right:clamp(-7rem,-4vw,-1rem);max-width:76%}
-  .hero-figure img{-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.5) 72%,transparent 82%);mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.5) 72%,transparent 82%);filter:contrast(1.08) drop-shadow(0 0 46px rgba(72,245,208,.2)) drop-shadow(-40px 10px 70px rgba(3,7,8,.9))}
-  .hero-figure::before{inset:6% 0 18%}
-  .hero-words{max-width:min(46rem,50%)}
+  .hero-figure{top:5.6rem;bottom:1.2rem;right:clamp(.5rem,2vw,2.5rem);left:auto;height:auto;width:min(54%,62rem);max-width:none;aspect-ratio:auto}
+  .hero-figure img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:contrast(1.06) drop-shadow(0 0 44px rgba(72,245,208,.2)) drop-shadow(-34px 8px 60px rgba(3,7,8,.9))}
+  .hero-figure::before{inset:10% 6% 4%}
+  .hero-words{max-width:min(50rem,50%)}
 }
