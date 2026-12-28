@@ -57,6 +57,7 @@ body:not([data-van=soldout]) .van-gone{display:none!important}
 .btn-line::before,.btn-gold::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:#06181b;clip-path:inherit;transition:background .2s}
 .btn-line:hover{color:var(--teal-hi)}
 .btn-line:hover::before{background:#0b2a2c}
+.btn-off{pointer-events:none;color:var(--text2);opacity:.75}
 .btn-gold{background:var(--gold);color:var(--gold-hi)}
 .btn-gold:hover{color:#fff3d2}
 .btn-gold:hover::before{background:#2a2110}
