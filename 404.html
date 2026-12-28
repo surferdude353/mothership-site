@@ -16,7 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="https://mothershipmmo.com/static/fonts/barlow-condensed-latin-700-normal.woff2" crossorigin>
 <link rel="stylesheet" href="https://mothershipmmo.com/static/site.css">
 </head>
-<body class="nostore home" data-state="soon" data-van="soon" data-store="">
+<body class="nostore home" data-state="soon" data-van="soon" data-rel="soon" data-store="">
 <a class="skip" href="https://mothershipmmo.com/#main">Skip to the page</a>
 
 <header class="nav" id="top">
@@ -74,7 +74,7 @@
 <section id="tiers" class="tiers">
   <h2 class="ruled">Three tiers. One game.</h2>
   <p class="sub">Every tier includes the full game. Upgrades are cosmetic only.</p>
-  <p class="notice" role="status" hidden data-notices="{&quot;soon&quot;: &quot;No wave is open yet. Leave your email below and we will tell you the moment one is.&quot;, &quot;soldout&quot;: &quot;This wave just sold out. Leave your email below and we will tell you when the next one opens.&quot;, &quot;busy&quot;: &quot;Every seat left in this wave is in someone&#x27;s checkout right now. If one of them does not finish, it frees up within 30 minutes. You were not charged.&quot;, &quot;vanguard-soldout&quot;: &quot;The Vanguard seats in this wave are gone. Recruit and Founder are still open, and Vanguard returns with the next wave.&quot;, &quot;vanguard-busy&quot;: &quot;The last Vanguard seats are in checkout right now. Try again in a few minutes. You were not charged.&quot;, &quot;stripe&quot;: &quot;The payment page could not be opened just now. Nothing was charged. Try again in a minute.&quot;, &quot;notready&quot;: &quot;The store is not taking payments yet.&quot;, &quot;has-access&quot;: &quot;That player name already has Founder&#x27;s Access. Leave the name box empty to buy a code for someone else.&quot;, &quot;no-account&quot;: &quot;There is no player with that name. Leave the name box empty and you will make one after paying.&quot;, &quot;listed&quot;: &quot;You are on the list. We will email you when the next wave opens, and nothing else.&quot;, &quot;bad-email&quot;: &quot;That does not look like an email address.&quot;, &quot;cancelled&quot;: &quot;Checkout closed. Nothing was charged and your seat is free again.&quot;}"></p>
+  <p class="notice" role="status" hidden data-notices="{&quot;soon&quot;: &quot;No wave is open yet. Leave your email below and we will tell you the moment one is.&quot;, &quot;soldout&quot;: &quot;This wave just sold out. Leave your email below and we will tell you when the next one opens.&quot;, &quot;busy&quot;: &quot;Every seat left in this wave is in someone&#x27;s checkout right now. If one of them does not finish, it frees up within 30 minutes. You were not charged.&quot;, &quot;vanguard-soldout&quot;: &quot;The Vanguard seats in this wave are gone. Recruit and Founder are still open, and Vanguard returns with the next wave.&quot;, &quot;vanguard-busy&quot;: &quot;The last Vanguard seats are in checkout right now. Try again in a few minutes. You were not charged.&quot;, &quot;stripe&quot;: &quot;The payment page could not be opened just now. Nothing was charged. Try again in a minute.&quot;, &quot;notready&quot;: &quot;The store is not taking payments yet.&quot;, &quot;release-soon&quot;: &quot;The release editions are not on sale yet. They open when the game is released.&quot;, &quot;has-access&quot;: &quot;That player name already has the game. Leave the name box empty to buy a code for someone else.&quot;, &quot;no-account&quot;: &quot;There is no player with that name. Leave the name box empty and you will make one after paying.&quot;, &quot;listed&quot;: &quot;You are on the list. We will email you when the next wave opens, and nothing else.&quot;, &quot;bad-email&quot;: &quot;That does not look like an email address.&quot;, &quot;cancelled&quot;: &quot;Checkout closed. Nothing was charged and your seat is free again.&quot;}"></p>
   <div class="tier-row">
     <form class="tier tier-recruit" method="post" action="./#join">
       <input type="hidden" name="tier" value="recruit">
@@ -131,6 +131,56 @@
     </tbody></table></div>
   </details>
   <p class="fine">Prices are in US dollars; sales tax is added at checkout where it applies. You pay on Stripe's own page, so we never see your card.</p>
+</section>
+<section id="release" class="tiers editions">
+  <h2 class="ruled">At release: three editions.</h2>
+  <p class="sub"><span data-rel-show="soon">Not on sale yet: this is the plan for release day. </span>Every edition is the full game. The extras are cosmetic only.</p>
+  <div class="tier-row">
+    <form class="tier tier-recruit edition" method="post" action="./#join">
+      <input type="hidden" name="tier" value="standard">
+      <div class="tier-body">
+        <h3>Standard</h3><p class="price">$20</p>
+        <ul class="marks"><li>The full game</li></ul>
+        <details class="acct" data-rel-show="open"><summary>Already have a player name?</summary><label>Player name <input name="account" maxlength="24" autocomplete="username"></label><small>We add this to that player. Leave it empty and you make one after paying.</small></details>
+        <button class="btn btn-line" data-rel-show="open">Buy Standard</button>
+        <p class="at-release" data-rel-show="soon">On sale at release</p>
+      </div>
+    </form>
+    <form class="tier tier-founder edition" method="post" action="./#join">
+      <input type="hidden" name="tier" value="deluxe">
+      <div class="tier-body">
+        <h3>Deluxe</h3><p class="price">$40</p>
+        <ul class="marks"><li>The full game</li><li>The release armor skin</li></ul>
+        <details class="acct" data-rel-show="open"><summary>Already have a player name?</summary><label>Player name <input name="account" maxlength="24" autocomplete="username"></label><small>We add this to that player. Leave it empty and you make one after paying.</small></details>
+        <button class="btn btn-line" data-rel-show="open">Buy Deluxe</button>
+        <p class="at-release" data-rel-show="soon">On sale at release</p>
+      </div>
+    </form>
+    <form class="tier tier-vanguard edition" method="post" action="./#join">
+      <input type="hidden" name="tier" value="collector">
+      <div class="tier-body">
+        <h3>Collector</h3><p class="price">$100</p>
+        <ul class="marks"><li>Everything in Deluxe</li><li>A cape</li><li>A war standard, not numbered</li><li>The Collector title</li></ul>
+        <details class="acct" data-rel-show="open"><summary>Already have a player name?</summary><label>Player name <input name="account" maxlength="24" autocomplete="username"></label><small>We add this to that player. Leave it empty and you make one after paying.</small></details>
+        <button class="btn btn-line" data-rel-show="open">Buy Collector</button>
+        <p class="at-release" data-rel-show="soon">On sale at release</p>
+      </div>
+    </form>
+  </div>
+  <details class="compare"><summary>Founder's Access or a release edition?</summary>
+    <div class="table-wrap"><table><thead><tr><th scope="col">What you get</th><th scope="col">Founder's Access</th><th scope="col">Release editions</th></tr></thead><tbody>
+      <tr><th scope="row">Price</th><td>$20, $40 or $100</td><td>$20, $40 or $100</td></tr>
+      <tr><th scope="row">The full game at release</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Closed beta access</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Armor skin, from $40</th><td>The Founder skin</td><td>The release skin, a different one</td></tr>
+      <tr><th scope="row">Your name in the credits, from $40</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">War standard, $100</th><td>Numbered, 250 in each wave</td><td>Not numbered</td></tr>
+      <tr><th scope="row">Cape, $100</th><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">In-game title, $100</th><td>The Vanguard title</td><td>The Collector title</td></tr>
+      <tr><th scope="row">Stats, loot or queue advantage</th><td>None</td><td>None</td></tr>
+      <tr><th scope="row">Refund</th><td>In full before release if you have played under 2 hours</td><td>In full within 14 days if you have played under 2 hours</td></tr>
+    </tbody></table></div>
+  </details>
 </section>
 <section id="explore" class="explore">
   <h2 class="ruled">A universe worth exploring.</h2>

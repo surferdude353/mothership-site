@@ -43,6 +43,7 @@
   /* ---- seats, live */
   function show(st) {
     body.setAttribute('data-state', st.state);
+    if (st.release) body.setAttribute('data-rel', st.release);      // the three editions: on sale or not
     body.setAttribute('data-van', st.vanguard_state);
     $$('[data-n]').forEach(function (el) {
       var v = st[el.getAttribute('data-n')];

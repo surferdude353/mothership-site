@@ -38,6 +38,10 @@ h3{font-size:clamp(1.75rem,1.5rem + 1vw,2.375rem)}
 .chip-build{color:var(--gold);border-color:rgba(232,184,92,.45);background:rgba(232,184,92,.08)}
 .chip-plan{color:var(--text2);border-color:var(--line-hi);background:rgba(178,194,197,.06)}
 
+/* the editions sold at release: data-rel on the body says whether they are on sale */
+[data-rel=open] [data-rel-show=soon],[data-rel=soon] [data-rel-show=open]{display:none!important}
+.at-release{margin:0;padding:.95rem 1rem;text-align:center;font:600 1rem var(--tech);letter-spacing:.06em;text-transform:uppercase;color:var(--text2);border:1px solid var(--line-hi)}
+.edition .tier-body{padding-top:clamp(2rem,3vw,2.8rem)}
 /* what shows in which seat state: an element shows when the body's state is one of the words in its data-show */
 [data-state=open] [data-show]:not([data-show~=open]),[data-state=limited] [data-show]:not([data-show~=limited]),[data-state=busy] [data-show]:not([data-show~=busy]),[data-state=soldout] [data-show]:not([data-show~=soldout]),[data-state=soon] [data-show]:not([data-show~=soon]),[data-state=paused] [data-show]:not([data-show~=paused]){display:none!important}
 [data-van=soldout] .van-open,[data-van=soon] .van-open{display:none!important}
