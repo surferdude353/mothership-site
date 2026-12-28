@@ -595,6 +595,13 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 #boss-b09 .boss-art{--bd:url(images/environments/stander-cathedral-1200.webp)}
 #boss-b10 .boss-art{--bd:url(images/environments/stander-feet-1200.webp)}
 #boss-b11 .boss-art{--bd:url(images/environments/stander-feet-1200.webp)}
+#boss-b12 .boss-art{--bd:url(images/environments/carmine-ribs-1200.webp)}
+#boss-b13 .boss-art{--bd:url(images/environments/carmine-ribs-1200.webp)}
+#boss-b14 .boss-art{--bd:url(images/environments/carmine-ribs-1200.webp)}
+#boss-r08 .boss-art{--bd:url(images/environments/stander-feet-1200.webp)}
+#boss-y08 .boss-art{--bd:url(images/environments/sunder-boats-1200.webp)}
+#boss-e08 .boss-art{--bd:url(images/environments/exchange-dock-1200.webp)}
+#boss-e07 .boss-art{--bd:url(images/environments/exchange-dock-1200.webp)}
 #boss-r01 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
 #boss-r02 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
 #boss-r03 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
@@ -837,3 +844,5 @@ main>section#beta.beta,main>section#join.final{margin-top:0}
 .opens-clock i{display:block;font:500 .78rem var(--tech);letter-spacing:.06em;color:var(--text2);margin-top:.3rem}
 body[data-state=soon] .opens+.wave{display:none}
 @media (max-width:420px){.opens-clock{gap:.35rem}.opens-clock span{min-width:0;flex:1;padding:.5rem .2rem}}
+/* 2026-12-28: twenty-five names are longer than one boss: the boss stays in view beside the list */
+@media (min-width:901px){.js .boss{align-self:start;position:sticky;top:5.5rem}}
