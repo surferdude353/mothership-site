@@ -638,8 +638,13 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 /* the home boss: the whole boss, as big as the hero allows. Its box runs from under the menu to the ground, and the picture
    is cropped tight to the model, so a tall boss fills the height and a wide one fills the width. Nothing is cut off */
 @media (min-width:901px){
-  .hero-figure{top:5.6rem;bottom:1.2rem;right:clamp(.5rem,2vw,2.5rem);left:auto;height:auto;width:min(54%,62rem);max-width:none;aspect-ratio:auto}
+  .hero-figure{top:5.6rem;bottom:2.5%;right:clamp(.5rem,2vw,2.5rem);left:auto;height:auto;width:min(54%,62rem);max-width:none;aspect-ratio:auto}
   .hero-figure img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:contrast(1.06) drop-shadow(0 0 44px rgba(72,245,208,.2)) drop-shadow(-34px 8px 60px rgba(3,7,8,.9))}
   .hero-figure::before{inset:10% 6% 4%}
   .hero-words{max-width:min(50rem,50%)}
+  /* the wide ones are let off the right edge of the screen, so the body can be as big as the tall bosses */
+  .hero-figure:has(img[src*="xyrath"]){width:88%;right:-25%;bottom:5%}
+  .hero-figure:has(img[src*="vorakh"]){width:68%;right:-9%;bottom:3%}
+  .hero-figure:has(img[src*="choirmaster"]){width:64%;right:-7%;bottom:3%}
+  .hero-figure:has(img[src*="xyrath"])::before,.hero-figure:has(img[src*="vorakh"])::before{inset:10% 30% 4% 4%}
 }
