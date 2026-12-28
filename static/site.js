@@ -260,6 +260,8 @@
     sync();
   }
 })();
+
+
 /* ==========================================================================================================
    FX LAYER (2026-12-27). Decoration only: stars and aurora behind the headlines, energy rising through the
    hero, a light that follows the pointer, cards that lean, entrances, and a warp between pages.
@@ -327,7 +329,7 @@
       pointer.sx += (pointer.x - pointer.sx) * 0.04; pointer.sy += (pointer.y - pointer.sy) * 0.04;
       g.clearRect(0, 0, w, h);
       g.globalCompositeOperation = 'lighter';
-      for (i = 0; i < (lowQ ? 1 : bands.length); i++) {          // aurora: tall soft strips hung along a slow wave
+      for (i = 0; i < Math.min(lowQ ? 1 : 9, bands.length); i++) {          // aurora: tall soft strips hung along a slow wave
         var b = bands[i], step = Math.max(8, Math.round(w / (lowQ ? 70 : 120)));
         for (var x = 0; x < w; x += step) {
           var u = x / w, wave = Math.sin(u * TAU * b.f + T * b.v * TAU) * b.a + Math.sin(u * TAU * b.f * 2.3 - T * b.v * 4) * b.a * 0.4;
@@ -636,4 +638,87 @@
   try { window.localStorage.setItem('mship-hero', String(i)); } catch (x) {}
   var bar = list[i].indexOf('|'), name = list[i].slice(0, bar), base = '/static/images/hero/' + name;
   im.alt = list[i].slice(bar + 1); im.srcset = base + '-560.webp 560w, ' + base + '.webp 1600w'; im.src = base + '.webp';
+})();
+
+
+/* ==========================================================================================================
+   FORGE LAYER (2026-12-28). The wall of Founder armor behind every page, lit live, and the rails between sections.
+   images/forge/wall-n.webp is the shape of the plates, wall-m.webp what they are made of (red bone paint, green light, blue depth).
+   The pointer carries a lamp, a reflection slides over the metal as the page scrolls, and a pulse of light runs down the plates.
+   Without WebGL the still picture in site.css shows instead. With reduced motion nothing moves but the scroll.
+   ========================================================================================================== */
+(function () {
+  'use strict';
+  var win = window, doc = document, main = doc.getElementById('main');
+  if (!main || doc.body.classList.contains('plain')) return;
+
+  // rails: decoration only, so they are added here and not in the page
+  function seam(before) { if (!before) return; var s = doc.createElement('div'); s.className = 'seam'; s.setAttribute('aria-hidden', 'true'); before.parentNode.insertBefore(s, before); }
+  ['film', 'explore', 'beta', 'join'].forEach(function (id) { var el = doc.getElementById(id); if (el && el.parentNode === main) seam(el); });
+  var head = main.querySelector('.page-head'); if (head) seam(head.nextElementSibling);
+  seam(doc.querySelector('.foot'));
+
+  var calm = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c = doc.createElement('canvas'); c.className = 'forge-wall'; c.setAttribute('aria-hidden', 'true');
+  var gl = c.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  var V = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var F = 'precision highp float;uniform vec2 res,ptr;uniform float scr,t,tile;uniform sampler2D N,M;' +
+    'float g(float x,float c,float w){x=(x-c)/w;return exp(-x*x);}' +
+    'void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 uv=vec2((px.x-res.x*.5)/tile+.5,(px.y+scr)/tile);' +
+    'vec3 n=normalize(texture2D(N,uv).xyz*2.-1.),m=texture2D(M,uv).xyz;vec2 s=px/res,r=2.*n.z*n.xy;' +
+    'float sw=(s.x-.5)*.5-(s.y-.5)*.8+sin(t*.09)*.35+scr*.0006;' +
+    'float st=g(r.y,.55,.26)+.5*g(r.x,-.5,.22)+.40*g(fract(r.y*.5+r.x*.35+sw*.5+.5)-.5,0.,.075),lo=g(r.y,-.6,.3);' +
+    'vec3 L=vec3(ptr.x-px.x,px.y-ptr.y,tile*.13);float d=length(L)/tile;L=normalize(L);float f=1./(1.+d*d*42.),df=max(dot(n,L),0.)*f;' +
+    'float nh=max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),sp=pow(nh,48.)*f;' +
+    'vec3 gun=vec3(.030,.037,.040)*(1.1+.7*n.y)+vec3(.105,.122,.128)*st+vec3(.004,.045,.036)*lo+vec3(.10,.115,.12)*df+vec3(.36,.42,.42)*sp;' +
+    'vec3 bone=vec3(.60,.585,.52)*(.13+.10*n.y+.22*st+.62*df)+vec3(.01,.09,.07)*lo+vec3(.12)*sp;' +
+    'vec3 k=mix(gun,bone,m.r)*m.b*m.b;' +
+    'float run=fract(uv.y*.5-t*.13);float pu=.42+.75*exp(-run*7.)+.9*f;' +                      // a pulse travels down the light slits
+    'k+=m.g*vec3(.10,.92,.72)*pu*(.85-.45*g(s.x,.5,.3));k+=vec3(.02,.42,.33)*(1.-m.b)*(1.-m.g)*.10*pu;' +
+    'k*=1.-.3*g(s.x,.5,.34);gl_FragColor=vec4(pow(k,vec3(.88)),1.);}';
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, V)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, F)); gl.linkProgram(P);
+  if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return;
+  gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var at = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['res', 'ptr', 'scr', 't', 'tile', 'N', 'M'].forEach(function (k) { U[k] = gl.getUniformLocation(P, k); });
+  doc.body.insertBefore(c, doc.body.firstChild);
+
+  var k = 1, x = win.innerWidth * .72, y = win.innerHeight * .4, tx = x, ty = y, last = 0, prev = 0, slow = 0, eco = 1, dirty = true, ready = false, raf = 0;
+  function size() { k = Math.min(win.devicePixelRatio || 1, win.innerWidth < 768 ? 1.5 : 1.25) * eco; c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k); gl.viewport(0, 0, c.width, c.height); dirty = true; }
+  function draw(now) {
+    x += (tx - x) * .14; y += (ty - y) * .14;
+    gl.uniform2f(U.res, c.width, c.height); gl.uniform2f(U.ptr, x * k, y * k); gl.uniform1f(U.scr, win.pageYOffset * .7 * k);
+    gl.uniform1f(U.t, calm ? 0 : now / 1000); gl.uniform1f(U.tile, Math.max(win.innerWidth, win.innerWidth < 768 ? 860 : 1500) * k); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // about 30 pictures a second at rest, full rate while scrolling or moving the pointer, none in a hidden tab
+  function loop(now) {
+    raf = win.requestAnimationFrame(loop);
+    var gap = now - prev; prev = now;
+    if (eco === 1 && gap < 400) { slow = gap > 34 ? slow + 1 : Math.max(0, slow - 1); if (slow > 60) { eco = 0.55; size(); } }      // a machine that cannot keep up gets a softer wall at a calmer pace
+    if (!ready || (!dirty && (calm || now - last < (eco < 1 ? 66 : 32)))) return;
+    last = now; dirty = Math.abs(tx - x) + Math.abs(ty - y) > 1; draw(now); }
+  function load(src, unit) {
+    return new Promise(function (ok, no) {
+      var im = new Image(); im.onerror = no;
+      im.onload = function () {
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ok();
+      };
+      im.src = src;
+    });
+  }
+  // the pictures sit beside site.css, wherever this copy of the site is served from
+  var css = doc.querySelector('link[href*="site.css"]'), base = css ? css.href.replace(/site\.css.*$/, '') : '/static/';
+  size();
+  win.addEventListener('resize', size); win.addEventListener('scroll', function () { dirty = true; }, { passive: true });
+  win.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (!calm) dirty = true; }, { passive: true });
+  doc.addEventListener('visibilitychange', function () { win.cancelAnimationFrame(raf); if (!doc.hidden) raf = win.requestAnimationFrame(loop); });
+  c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; c.classList.remove('lit'); });
+  win.setTimeout(function () {
+    Promise.all([load(base + 'images/forge/wall-n.webp', 0), load(base + 'images/forge/wall-m.webp', 1)]).then(function () {
+      gl.uniform1i(U.N, 0); gl.uniform1i(U.M, 1); ready = true; dirty = true; draw(win.performance.now()); c.classList.add('lit'); raf = win.requestAnimationFrame(loop);
+    }, function () {});
+  }, 300);
 })();

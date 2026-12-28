@@ -688,3 +688,111 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 /* 2026-12-28, owner: "text 1 line". The line under each picture on the home page uses the width it has */
 .tile-words span{max-width:none}
 @media (min-width:1440px){.tile-2 .tile-words>span,.tile-3 .tile-words>span,.tile-4 .tile-words>span{font-size:.86rem;white-space:nowrap}.tile-4 .tile-words>span{font-size:.78rem}}
+
+
+/* ==========================================================================================================
+   FORGE LAYER (2026-12-28, owner: the forged treatment, in this game's own teal and gunmetal). The site is built from Founder armor:
+   scratched gunmetal, chipped bone paint, hex bolts, teal light slits and the octagon sigil. Pictures: images/forge.
+   Panels sit dark and power on under the pointer. To remove it: delete from this banner to the end of the file, and the FORGE block in site.js.
+   ========================================================================================================== */
+:root{--bone:#e6dcc4;--gun:#1b2225;--gun-lo:#0c1113;--gun-line:#3b474b}
+body:not(.plain){background:none}
+body:not(.plain)::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-2;background:var(--void) url(images/forge/wall.jpg) 50% 0/max(100vw,1500px) auto;pointer-events:none}
+.forge-wall{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.forge-wall.lit{opacity:1}
+
+/* the rail with the sigil, where two parts of the page meet. Added by the script */
+.seam{position:relative;z-index:6;height:0;pointer-events:none}
+.seam::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(max(1150px,100vw)*.1);transform:translateY(-50%);background:url(images/forge/band.webp) 50% 50%/max(1150px,100vw) auto no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.8))}
+.seam::after{content:"";position:absolute;left:50%;top:0;width:260px;height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(72,245,208,.32),rgba(72,245,208,.08) 55%,transparent);mix-blend-mode:screen;animation:fx-breathe 3.6s ease-in-out infinite alternate;animation-name:forge-glow}
+@keyframes forge-glow{from{opacity:.4}to{opacity:1}}
+.tiers+.seam,.explore+.seam,main>section:not(.wave):not(.page-head):not(.filmed):not(.hero):not(#beta):not(#join)+.seam{margin-top:clamp(5.5rem,8vw,8rem)}
+.wave+.seam{margin-top:0}.wave-in{padding-bottom:clamp(2.6rem,4vw,3.6rem)}
+.inner main>.page-head+.seam+section{padding-top:clamp(4rem,7vw,6.5rem)}
+
+/* panels: a bolted frame over the edge of anything that was a box */
+.feat-left .feat-art,.feat-right .feat-art,.tile,.tier,.class-box,.boss-box,.shots a,.gear button,.gear-detail,.beta-panel,.policy,.raids,.compare,.world-art,.road-art,.notice{
+  --bw:clamp(24px,2.1vw,34px);--ch:calc(var(--bw)*.655);
+  clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch))}
+.class-box,.boss-box,.world-art,.road-art,.policy,.raids,.compare,.notice{position:relative}
+.shots a,.gear button,.road-art,.compare,.notice{--bw:20px}
+.feat-left .feat-art::before,.feat-right .feat-art::before,.tile::before,.tier::after,.class-box::after,.boss-box::after,.shots a::before,.gear button::after,.gear-detail::after,.beta-panel::after,.policy::after,.raids::after,.compare::after,.world-art::after,.road-art::after,.notice::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:var(--bw) solid transparent;border-image:url(images/forge/frame.webp) 95/var(--bw) stretch}
+.tile:hover::before,.tile:focus-visible::before,.shots a:hover::before,.shots a:focus-visible::before,.gear button:hover::after,.gear button[aria-expanded=true]::after,.gear-detail::after,.tier-founder::after{border-image-source:url(images/forge/frame-on.webp)}
+.tier-recruit::after{border-image-source:url(images/forge/frame-steel.webp)}
+.tier-vanguard::after{border-image-source:url(images/forge/frame-au.webp)}
+.fx .shots a:hover::after{border-color:transparent}
+
+/* what a panel is made of: brushed dark metal with one slanting reflection */
+.tier::before,.gear-detail,.beta-panel,.policy,.raids,.compare,.notice{background:linear-gradient(116deg,transparent 32%,rgba(150,180,185,.10) 45%,rgba(190,215,218,.13) 48%,transparent 60%),linear-gradient(180deg,#182024,#0a0f11)}
+.tier::before{inset:0}.tier-art{margin:0}
+.tier-body{padding:1.2rem clamp(1.7rem,2.6vw,2.7rem) clamp(2.2rem,3vw,3rem)}
+.beta-panel,.policy,.raids,.gear-detail{border:0}
+.beta-panel,.raids{padding:clamp(2.2rem,3.8vw,3.8rem)}
+.policy,.gear-detail{padding:clamp(2.1rem,3vw,3rem)}
+.compare{border:0}.compare summary{padding:1.6rem 2rem}.table-wrap{padding:0 2rem 2rem}
+.notice{border:0;padding:1.5rem 2rem}
+.class-box,.boss-box{border:0;background:#0a0f11;gap:0}
+.class-tabs,.boss-pick{background:linear-gradient(90deg,#1a2226,#0f1517)}
+.class-tabs{padding:var(--bw) 0 var(--bw) calc(var(--bw)*.75)}.boss-pick{padding:calc(var(--bw) + .6rem) 0 var(--bw) calc(var(--bw)*.75)}
+.class-stage,.boss-stage{background-color:rgba(8,13,15,.96);box-shadow:inset 12px 0 26px -14px #000}
+.class-panel,.boss{padding:clamp(2.2rem,4vw,4rem)}
+.skills{background:var(--gun-line)}.skills li{background:linear-gradient(180deg,#1a2226,#10171a)}
+.gear button{border-color:transparent;background:radial-gradient(circle at 50% 38%,#2a383d,#0a0f11 78%)}
+.gear-name{padding:.55rem 1.1rem 1.35rem;border-top:0}
+.shots .kind{left:16px;bottom:14px}
+.world-art img{clip-path:none}
+.tile-words{padding:clamp(1.9rem,2.7vw,2.7rem) clamp(2.1rem,2.9vw,2.9rem)}
+@media (min-width:1440px){.tile-2,.tile-3,.tile-4{--bw:26px}.tile-2 .tile-words,.tile-3 .tile-words,.tile-4 .tile-words{padding:1.9rem}.tile-2 .tile-words>span,.tile-3 .tile-words>span{font-size:clamp(.74rem,.9vw,.92rem)}.tile-4 .tile-words>span{font-size:clamp(.68rem,.82vw,.86rem)}}
+.bossfilm{border:clamp(24px,2.6vw,42px) solid transparent;border-image:url(images/forge/frame-on.webp) 95/clamp(24px,2.6vw,42px) stretch;background:none;box-shadow:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(72,245,208,.16));width:100%;aspect-ratio:auto}
+
+.feat-left .feat-art img,.feat-right .feat-art img{clip-path:none}.feat-left .feat-art::after,.feat-right .feat-art::after{display:none}
+.feat-wide .feat-art::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px;z-index:2;pointer-events:none;background:url(images/forge/rail.webp) 50% 0/auto 14px repeat-x,url(images/forge/rail.webp) 50% 100%/auto 14px repeat-x}
+
+/* buttons: lit glass in a chipped housing, or dark plate with a light slit */
+.btn,.act{clip-path:none;background:none;border:19px solid transparent;border-image:url(images/forge/btn.webp) 40 fill/19px stretch;padding:0 .75rem;min-height:54px;color:#04231c;filter:drop-shadow(0 6px 9px rgba(0,0,0,.65))}
+.btn:hover,.btn:focus-visible,.act:hover{background:none;filter:brightness(1.13) drop-shadow(0 0 18px rgba(72,245,208,.5))}
+.btn-solid,.act{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-line,.btn-line:hover{color:var(--teal-hi);border-image-source:url(images/forge/btnd.webp)}
+.btn-gold,.btn-gold:hover{color:var(--gold-hi);border-image-source:url(images/forge/btng.webp)}
+.btn-gold:hover{filter:brightness(1.13) drop-shadow(0 0 18px rgba(232,184,92,.45))}
+.btn-line::before,.btn-gold::before{display:none}
+.btn-off{filter:saturate(.25) brightness(.8)}
+.nav-acts .btn{border-width:15px;border-image-width:15px;min-height:46px;padding:0 .5rem}
+.fx .btn{overflow:visible}
+.fx .btn::after{inset:-9px;z-index:1;mix-blend-mode:soft-light;transform:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%) no-repeat 130% 0/260% 100%}
+.fx .btn:hover::after,.fx .btn:focus-visible::after{transform:none;background-position:-60% 0;transition:background-position .8s cubic-bezier(.16,1,.3,1)}
+.filters button,.quiet,.fx-top{background:linear-gradient(180deg,#1f282c,#0e1416);border-color:var(--gun-line)}
+.filters button[aria-pressed=true]{background:linear-gradient(180deg,#12453c,#0a221e)}
+
+/* the menu bar and the two plated bars */
+.nav.scrolled{background:linear-gradient(180deg,#1b2327,#0d1315);border-bottom:0;box-shadow:none}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x;filter:drop-shadow(0 4px 5px rgba(0,0,0,.7));opacity:0;transition:opacity .3s;pointer-events:none}
+.nav.scrolled::after{opacity:1}
+.drop{background:linear-gradient(180deg,#1b2327,#0d1315);border-color:var(--gun-line);border-top-color:var(--teal)}
+@media (min-width:1181px){.menu>li>a,.menu>li>button{white-space:nowrap}.menu{gap:clamp(.75rem,1.45vw,2rem)}.nav,.nav nav{gap:1.2rem}}
+@media (min-width:1181px) and (max-width:1500px){.menu>li>a,.menu>li>button{font-size:.86rem;letter-spacing:.05em}}
+.wave,main>section.cta{background:linear-gradient(100deg,transparent 40%,rgba(170,200,205,.10) 48%,transparent 56%),linear-gradient(180deg,#1d2529,#0d1315);border:0}
+.wave::after{display:none}
+.wave::before{left:0;right:0;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x;z-index:2}
+.wave::before{top:-7px}
+.wave-words{border-left-color:var(--gun-line)}
+main>section.cta{position:relative}
+.cta::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x}
+
+/* headings stamped in bone paint, so they stand off the metal */
+main h2:not(.ruled):not(.final h2),main h2.ruled,.tier h3,.boss-words h3,.class-words h3,.world-words h3{color:var(--bone);text-shadow:0 1px 0 #fffdf4,0 2px 0 #766f5e,0 3px 0 #14191b,0 12px 26px rgba(0,0,0,.9)}
+.sub,.fine,.explore p,.tiers>p,.filmed p{text-shadow:0 1px 8px #000}
+.road p,.faq,.map-box{text-shadow:0 1px 8px #000}
+.faq{padding:.6rem clamp(1.1rem,2.2vw,2.2rem);background:linear-gradient(180deg,rgba(24,32,36,.95),rgba(10,15,17,.96));border:1px solid var(--gun-line)}
+.faq details:first-of-type{border-top:0}.faq details:last-child{border-bottom:0}
+.map{background-color:rgba(5,9,10,.72);border-radius:50%}
+.beta::after{background:linear-gradient(90deg,rgba(3,7,8,.45),rgba(3,7,8,.8))}
+.foot{background:linear-gradient(180deg,rgba(13,19,21,.97),rgba(5,9,10,.93))}
+.foot::before{display:none}
+main>section#beta.beta,main>section#join.final{margin-top:0}
+.final::after{background:linear-gradient(180deg,rgba(3,7,8,.75) 0,rgba(3,7,8,0) 16%,rgba(3,7,8,0) 86%,rgba(3,7,8,.75) 100%)}
+.foot{margin-top:0}
+@media (max-width:980px){.class-tabs,.boss-pick{padding:var(--bw) var(--bw) .4rem}.map{background:none;border-radius:0}.forge-wall{height:100lvh}body:not(.plain)::before{background-size:860px auto}}
+@media (max-width:520px){.hero-acts .btn{width:100%}.tier-row,.shots{gap:.7rem}}
+@media (prefers-reduced-motion:reduce){.seam::after{opacity:.7}}
