@@ -562,10 +562,10 @@
     });
   });
 
-  /* ---- the footer: stars over a horizon, and a way back up */
+  /* ---- the footer: stars, and a way back up */
   var foot = $('.foot');
   if (foot) {
-    sky(foot, foot.firstChild, { stars: 150, reach: 0.8, aurora: false, crisp: true });
+    sky(foot, foot.firstChild, { stars: 180, reach: 1, aurora: false, crisp: true });
     var up = doc.createElement('button'); up.type = 'button'; up.className = 'fx-top'; up.innerHTML = '<i aria-hidden="true"></i>Back to orbit';
     up.addEventListener('click', function () { win.scrollTo({ top: 0, behavior: 'smooth' }); });
     foot.insertBefore(up, foot.firstChild);
