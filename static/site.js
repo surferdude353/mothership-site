@@ -310,7 +310,7 @@
 
   /* ---- the sky: stars that twinkle, falling stars, and (on the home page) an aurora */
   function sky(host, before, opts) {
-    var L = layer(host, 'fx-sky', Math.min(DPR, 1), before), g = L.g, stars = [], falls = [], nextFall = 1.5, bands = [];
+    var L = layer(host, 'fx-sky', Math.min(DPR, opts.crisp ? 2 : 1), before), SC = Math.min(DPR, opts.crisp ? 2 : 1), g = L.g, stars = [], falls = [], nextFall = 1.5, bands = [];
     var STAR = blob([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(200,255,244,.55)'], [1, 'rgba(72,245,208,0)']]);
     var strip = doc.createElement('canvas'); strip.width = 1; strip.height = 128;
     (function () { var s = strip.getContext('2d'), gr = s.createLinearGradient(0, 0, 0, 128);
@@ -339,6 +339,10 @@
       for (i = 0; i < stars.length; i++) {
         var s = stars[i], tw = 0.45 + 0.55 * Math.sin(T * s.s + s.p), r = s.r * (0.8 + tw * 0.7);
         g.globalAlpha = tw * 0.9;
+        if (opts.crisp) {                                   // the footer: small hard points, no halo
+          var cr = Math.max(0.5, s.r * 0.42 * SC); g.fillStyle = s.d > 0.7 ? '#ffffff' : '#bfeee4';
+          g.beginPath(); g.arc(s.x * w, s.y * h, cr, 0, TAU); g.fill();
+        } else
         g.drawImage(STAR, s.x * w - r * 3 - pointer.sx * 26 * s.d, s.y * h - r * 3 - pointer.sy * 16 * s.d, r * 6, r * 6);
       }
       nextFall -= dt;
@@ -441,7 +445,7 @@
   /* ---- the footer: stars over a horizon, and a way back up */
   var foot = $('.foot');
   if (foot) {
-    sky(foot, foot.firstChild, { stars: 110, reach: 0.7, aurora: false });
+    sky(foot, foot.firstChild, { stars: 150, reach: 0.8, aurora: false, crisp: true });
     var up = doc.createElement('button'); up.type = 'button'; up.className = 'fx-top'; up.innerHTML = '<i aria-hidden="true"></i>Back to orbit';
     up.addEventListener('click', function () { win.scrollTo({ top: 0, behavior: 'smooth' }); });
     foot.insertBefore(up, foot.firstChild);
