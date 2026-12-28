@@ -769,6 +769,7 @@ body:not(.plain)::before{content:"";position:fixed;inset:0;height:100lvh;z-index
 .nav.scrolled{background:linear-gradient(180deg,#1b2327,#0d1315);border-bottom:0;box-shadow:none}
 .nav::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x;filter:drop-shadow(0 4px 5px rgba(0,0,0,.7));opacity:0;transition:opacity .3s;pointer-events:none}
 .nav.scrolled::after{opacity:1}
+.nav::after{z-index:-1}   /* behind the menus, so an open drop-down lies over the rail */
 .drop{background:linear-gradient(180deg,#1b2327,#0d1315);border-color:var(--gun-line);border-top-color:var(--teal)}
 @media (min-width:1181px){.menu>li>a,.menu>li>button{white-space:nowrap}.menu{gap:clamp(.75rem,1.45vw,2rem)}.nav,.nav nav{gap:1.2rem}}
 @media (min-width:1181px) and (max-width:1500px){.menu>li>a,.menu>li>button{font-size:.86rem;letter-spacing:.05em}}
