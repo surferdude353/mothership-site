@@ -607,7 +607,7 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 #boss-r07 .boss-art{--bd:url(images/environments/gate-room-1200.webp)}
 
 /* ---- the footer: the page ends on a horizon */
-.foot{position:relative;isolation:isolate;overflow:hidden;border-top:0;padding-top:clamp(3.5rem,6vw,6rem);padding-bottom:clamp(10rem,23vw,21rem);background:linear-gradient(180deg,var(--void) 0,#040d0e 45%,#061a18 100%)}
+.foot{position:relative;isolation:isolate;overflow:hidden;border-top:0;padding-top:clamp(3.5rem,6vw,6rem);padding-bottom:clamp(8rem,17vw,15rem);background:linear-gradient(180deg,var(--void) 0,#040d0e 45%,#061a18 100%)}
 .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal) 30%,var(--teal-hi) 50%,var(--teal) 70%,transparent);box-shadow:0 0 18px var(--teal),0 0 60px rgba(72,245,208,.35)}
 .foot::after{content:"";position:absolute;left:50%;top:calc(100% - clamp(4.5rem,10vw,9.5rem));width:max(230vw,2200px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:-1;
   background:radial-gradient(circle at 50% 0,#104a43 0,#06211e 9%,#030b0b 26%,#020607 60%);
@@ -620,16 +620,17 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 .foot nav a::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--teal);transform:rotate(45deg) scale(0);box-shadow:0 0 10px var(--teal);transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .foot nav a:hover,.foot nav a:focus-visible{padding-left:1.1rem;color:var(--teal-hi);text-shadow:0 0 18px rgba(72,245,208,.5)}
 .foot nav a:hover::before,.foot nav a:focus-visible::before{transform:rotate(45deg) scale(1)}
+.foot nav>div{display:grid;grid-template-rows:auto repeat(4,auto);grid-auto-flow:column;column-gap:clamp(1.5rem,3vw,3rem);align-content:start}
+.foot nav>div>.label{grid-row:1;grid-column:1}
+.foot nav>div>a:nth-of-type(4n+1){grid-row:2}.foot nav>div>a:nth-of-type(4n+2){grid-row:3}.foot nav>div>a:nth-of-type(4n+3){grid-row:4}.foot nav>div>a:nth-of-type(4n+4){grid-row:5}
+.foot nav>div>a:nth-of-type(n+5){grid-column:2}.foot nav>div>a:nth-of-type(n+9){grid-column:3}
+.foot nav>div>a{white-space:nowrap}
 .foot .fine{position:relative;text-align:center;margin-inline:auto;color:var(--text2)}
 .foot .fine:first-of-type{margin-top:clamp(1rem,3vw,2.5rem)}
-.fx-word{position:absolute;left:50%;bottom:clamp(2.6rem,7.2vw,7rem);transform:translateX(-50%);margin:0;z-index:-2;white-space:nowrap;pointer-events:none;user-select:none;
-  font:700 clamp(3.6rem,15.5vw,18rem)/.8 var(--display);letter-spacing:.06em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(123,255,228,.30);
-  background:linear-gradient(180deg,rgba(123,255,228,.20),rgba(72,245,208,.04) 70%,transparent);-webkit-background-clip:text;background-clip:text;animation:fx-wordglow 6s ease-in-out infinite alternate}
-@keyframes fx-wordglow{from{filter:drop-shadow(0 0 0 rgba(72,245,208,0))}to{filter:drop-shadow(0 0 26px rgba(72,245,208,.35))}}
 .foot .fx-sky{z-index:-3}
 .fx-top{position:absolute;left:var(--pad);top:calc(clamp(3.5rem,6vw,6rem) + 96px);display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.5rem 1rem;background:rgba(6,24,27,.7);border:1px solid var(--line-hi);color:var(--text);cursor:pointer;font:600 .8rem var(--tech);letter-spacing:.14em;text-transform:uppercase;transition:border-color .25s,color .25s,box-shadow .25s,transform .35s cubic-bezier(.16,1,.3,1)}
 .fx-top:hover,.fx-top:focus-visible{border-color:var(--teal);color:var(--teal-hi);box-shadow:0 0 24px rgba(72,245,208,.35);transform:translateY(-3px)}
 .fx-top i{width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
 @media (max-width:980px){.fx-top{position:static;margin:0 0 1.5rem}.foot{padding-bottom:clamp(8rem,34vw,12rem)}}
 @media (max-width:980px){.fx-light{display:none}.hero-figure::before{inset:14% 10% 0}}
-@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-word,.fx-top{display:none!important}}
+@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-top{display:none!important}}

@@ -439,12 +439,10 @@
     });
   });
 
-  /* ---- the footer: stars over a horizon, the name set behind it, and a way back up */
+  /* ---- the footer: stars over a horizon, and a way back up */
   var foot = $('.foot');
   if (foot) {
     sky(foot, foot.firstChild, { stars: 110, reach: 0.7, aurora: false });
-    var name = ($('.foot .logo') && ($('.foot .logo').textContent || '').trim()) || (doc.title.split('|').pop() || '').trim();
-    if (name) { var word = doc.createElement('p'); word.className = 'fx-word'; word.setAttribute('aria-hidden', 'true'); word.textContent = name; foot.appendChild(word); }
     var up = doc.createElement('button'); up.type = 'button'; up.className = 'fx-top'; up.innerHTML = '<i aria-hidden="true"></i>Back to orbit';
     up.addEventListener('click', function () { win.scrollTo({ top: 0, behavior: 'smooth' }); });
     foot.insertBefore(up, foot.firstChild);
