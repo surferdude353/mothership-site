@@ -260,7 +260,6 @@
     sync();
   }
 })();
-
 /* ==========================================================================================================
    FX LAYER (2026-12-27). Decoration only: stars and aurora behind the headlines, energy rising through the
    hero, a light that follows the pointer, cards that lean, entrances, and a warp between pages.

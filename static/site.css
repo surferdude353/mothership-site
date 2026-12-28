@@ -634,3 +634,11 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 @media (max-width:980px){.fx-top{position:static;margin:0 0 1.5rem}.foot{padding-bottom:clamp(8rem,34vw,12rem)}}
 @media (max-width:980px){.fx-light{display:none}.hero-figure::before{inset:14% 10% 0}}
 @media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-top{display:none!important}}
+
+/* the home boss: big and looming. Its box is a third taller than the hero and sunk below it, so the feet go into the mist */
+@media (min-width:901px){
+  .hero-figure{height:132%;bottom:-27%;right:clamp(-7rem,-4vw,-1rem);max-width:76%}
+  .hero-figure img{-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.5) 72%,transparent 82%);mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.5) 72%,transparent 82%);filter:contrast(1.08) drop-shadow(0 0 46px rgba(72,245,208,.2)) drop-shadow(-40px 10px 70px rgba(3,7,8,.9))}
+  .hero-figure::before{inset:6% 0 18%}
+  .hero-words{max-width:min(46rem,50%)}
+}
