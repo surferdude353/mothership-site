@@ -657,6 +657,7 @@
   ['film', 'explore', 'beta', 'join'].forEach(function (id) { var el = doc.getElementById(id); if (el && el.parentNode === main) seam(el); });
   var head = main.querySelector('.page-head'); if (head) seam(head.nextElementSibling);
   seam(doc.querySelector('.foot'));
+  if (doc.body.classList.contains('inner')) return;      // the wall is for the home page only; the other pages keep a plain dark ground
 
   var calm = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var c = doc.createElement('canvas'); c.className = 'forge-wall'; c.setAttribute('aria-hidden', 'true');

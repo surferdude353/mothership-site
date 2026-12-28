@@ -700,6 +700,8 @@ body:not(.plain){background:none}
 body:not(.plain)::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-2;background:var(--void) url(images/forge/wall.jpg) 50% 0/max(100vw,1500px) auto;pointer-events:none}
 .forge-wall{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .forge-wall.lit{opacity:1}
+/* the wall is for the home page only: on the other pages it made the words hard to read (owner, 2026-12-28) */
+body.inner{background:var(--void)}body.inner::before{display:none}
 
 /* the rail with the game icon (images/logos/mark.svg), where two parts of the page meet. Added by the script */
 .seam{position:relative;z-index:6;height:0;pointer-events:none}
