@@ -659,3 +659,7 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 /* 2026-12-28, owner: "smaller text, wtf border thing". The closing headline is a third smaller and its line sits centred under it */
 .final h2{font-size:clamp(2.2rem,1.5rem + 2.9vw,3.9rem)}
 .fx main .final h2::after{left:50%;width:9rem;margin-left:-4.5rem;transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+
+/* 2026-12-28: the boss film */
+.filmed{max-width:1240px;margin:clamp(3.5rem,7vw,6rem) auto 0;padding:0 var(--pad)}
+.bossfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:2rem auto;background:#030708;border:1px solid rgba(72,245,208,.28);box-shadow:0 0 70px rgba(72,245,208,.12)}
