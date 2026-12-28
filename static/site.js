@@ -260,3 +260,240 @@
     sync();
   }
 })();
+
+/* ==========================================================================================================
+   FX LAYER (2026-12-27). Decoration only: stars and aurora behind the headlines, energy rising through the
+   hero, a light that follows the pointer, cards that lean, entrances, and a warp between pages.
+   Rules it keeps: nothing runs for visitors who ask for less motion; canvases stop when off screen or when the
+   tab is hidden; phones get fewer particles; no link is ever held for longer than a third of a second.
+   To remove the whole layer: delete from this banner to the end of the file, and the FX block in site.css.
+   ========================================================================================================== */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, win = window;
+  if (win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!win.requestAnimationFrame || !('IntersectionObserver' in win)) return;
+  var $ = function (s, el) { return (el || doc).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
+  var small = win.innerWidth < 981, fine = win.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var DPR = Math.min(win.devicePixelRatio || 1, 1.5), TAU = 6.2832;
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  root.classList.add('fx');
+
+  /* ---- one clock for every canvas; a layer only draws while it is on screen */
+  var layers = [], running = false, lastT = 0, slow = 0, lowQ = false;
+  function loop(t) {
+    var raw = t - lastT, dt = Math.min(raw / 1000 || 0.016, 0.05), any = false; lastT = t;
+    if (!lowQ && raw < 400) { slow = raw > 30 ? slow + 1 : Math.max(0, slow - 1); if (slow > 90) lowQ = true; }   // a machine that cannot keep up gets a lighter show
+    for (var i = 0; i < layers.length; i++) if (layers[i].on) { any = true; layers[i].draw(t, dt); }
+    if (any && !doc.hidden) win.requestAnimationFrame(loop); else running = false;
+  }
+  function kick() { if (!running && !doc.hidden) { running = true; lastT = win.performance.now(); win.requestAnimationFrame(loop); } }
+  doc.addEventListener('visibilitychange', kick);
+  function layer(host, cls, scale, before) {
+    var c = doc.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true');
+    if (before) host.insertBefore(c, before); else host.appendChild(c);
+    var L = { c: c, g: c.getContext('2d'), w: 0, h: 0, on: false, draw: function () {} };
+    var size = function () { L.w = Math.max(1, Math.round(c.clientWidth * scale)); L.h = Math.max(1, Math.round(c.clientHeight * scale)); c.width = L.w; c.height = L.h; if (L.resize) L.resize(); };
+    size();
+    if (win.ResizeObserver) new win.ResizeObserver(size).observe(c); else win.addEventListener('resize', size);
+    new win.IntersectionObserver(function (es) { L.on = es[0].isIntersecting; if (L.on) kick(); }).observe(c);
+    layers.push(L);
+    return L;
+  }
+  function blob(stops) {
+    var c = doc.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); }); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c;
+  }
+  var pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  if (fine) win.addEventListener('pointermove', function (e) { pointer.x = e.clientX / win.innerWidth - 0.5; pointer.y = e.clientY / win.innerHeight - 0.5; }, { passive: true });
+
+  /* ---- the sky: stars that twinkle, falling stars, and (on the home page) an aurora */
+  function sky(host, before, opts) {
+    var L = layer(host, 'fx-sky', Math.min(DPR, 1), before), g = L.g, stars = [], falls = [], nextFall = 1.5, bands = [];
+    var STAR = blob([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(200,255,244,.55)'], [1, 'rgba(72,245,208,0)']]);
+    var strip = doc.createElement('canvas'); strip.width = 1; strip.height = 128;
+    (function () { var s = strip.getContext('2d'), gr = s.createLinearGradient(0, 0, 0, 128);
+      gr.addColorStop(0, 'rgba(72,245,208,0)'); gr.addColorStop(0.55, 'rgba(72,245,208,.20)'); gr.addColorStop(0.82, 'rgba(140,255,190,.42)'); gr.addColorStop(1, 'rgba(72,245,208,0)');
+      s.fillStyle = gr; s.fillRect(0, 0, 1, 128); })();
+    L.resize = function () {
+      stars = []; var n = Math.round(opts.stars * (small ? 0.5 : 1));
+      for (var i = 0; i < n; i++) stars.push({ x: Math.random(), y: Math.pow(Math.random(), 1.6) * opts.reach, r: rnd(0.5, 1.9), p: rnd(0, TAU), s: rnd(0.6, 2.4), d: rnd(0.2, 1) });
+      bands = opts.aurora ? [{ y: 0.20, a: 0.055, f: 2.1, v: 0.11, h: 0.30 }, { y: 0.30, a: 0.07, f: 1.3, v: -0.07, h: 0.36 }, { y: 0.14, a: 0.04, f: 3.2, v: 0.16, h: 0.22 }] : [];
+    };
+    L.resize();
+    L.draw = function (t, dt) {
+      var w = L.w, h = L.h, T = t / 1000, i;
+      pointer.sx += (pointer.x - pointer.sx) * 0.04; pointer.sy += (pointer.y - pointer.sy) * 0.04;
+      g.clearRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter';
+      for (i = 0; i < (lowQ ? 1 : bands.length); i++) {          // aurora: tall soft strips hung along a slow wave
+        var b = bands[i], step = Math.max(8, Math.round(w / (lowQ ? 70 : 120)));
+        for (var x = 0; x < w; x += step) {
+          var u = x / w, wave = Math.sin(u * TAU * b.f + T * b.v * TAU) * b.a + Math.sin(u * TAU * b.f * 2.3 - T * b.v * 4) * b.a * 0.4;
+          var lum = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(u * 9 + T * 0.6 + i * 2), 2);
+          g.globalAlpha = lum * (0.5 + 0.5 * Math.sin(T * 0.25 + i)) * (opts.auroraGain || 1) * Math.min(1, u * 2.4);
+          g.drawImage(strip, x, (b.y + wave) * h, step + 1, b.h * h * (0.7 + 0.3 * lum));
+        }
+      }
+      for (i = 0; i < stars.length; i++) {
+        var s = stars[i], tw = 0.45 + 0.55 * Math.sin(T * s.s + s.p), r = s.r * (0.8 + tw * 0.7);
+        g.globalAlpha = tw * 0.9;
+        g.drawImage(STAR, s.x * w - r * 3 - pointer.sx * 26 * s.d, s.y * h - r * 3 - pointer.sy * 16 * s.d, r * 6, r * 6);
+      }
+      nextFall -= dt;
+      if (nextFall <= 0) { nextFall = rnd(2.2, 6); falls.push({ x: rnd(0.25, 1.05) * w, y: rnd(-0.05, 0.3) * h, vx: -rnd(520, 900), vy: rnd(160, 320), life: 0, max: rnd(0.55, 1) }); }
+      for (i = falls.length - 1; i >= 0; i--) {
+        var f = falls[i]; f.life += dt; f.x += f.vx * dt; f.y += f.vy * dt;
+        var k = f.life / f.max; if (k >= 1) { falls.splice(i, 1); continue; }
+        var len = 0.16, gr = g.createLinearGradient(f.x, f.y, f.x - f.vx * len, f.y - f.vy * len);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (0.95 * Math.sin(k * 3.1416)) + ')'); gr.addColorStop(0.3, 'rgba(123,255,228,' + (0.5 * Math.sin(k * 3.1416)) + ')'); gr.addColorStop(1, 'rgba(72,245,208,0)');
+        g.globalAlpha = 1; g.strokeStyle = gr; g.lineWidth = 1.6; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x - f.vx * len, f.y - f.vy * len); g.stroke();
+      }
+      g.globalAlpha = 1;
+    };
+  }
+
+  /* ---- energy rising out of the ground, in front of the figure */
+  function rise(host, before) {
+    var L = layer(host, 'fx-rise', 0.5, before), g = L.g, ps = [], acc = 0;
+    var TEAL = blob([[0, 'rgba(220,255,248,.95)'], [0.3, 'rgba(72,245,208,.55)'], [1, 'rgba(72,245,208,0)']]);
+    var GOLD = blob([[0, 'rgba(255,244,214,.95)'], [0.3, 'rgba(232,184,92,.55)'], [1, 'rgba(232,184,92,0)']]);
+    var MIST = blob([[0, 'rgba(72,245,208,.20)'], [0.6, 'rgba(40,160,150,.08)'], [1, 'rgba(20,90,90,0)']]);
+    var cap = small ? 60 : 150, rate = small ? 26 : 62;
+    L.draw = function (t, dt) {
+      var w = L.w, h = L.h, i, T = t / 1000;
+      acc += rate * dt;
+      while (acc >= 1 && ps.length < (lowQ ? cap / 2 : cap)) {
+        acc -= 1; var kind = Math.random(), mist = kind < 0.22;
+        ps.push({ x: rnd(0.3, 1.02) * w + (Math.random() < 0.3 ? -rnd(0, 0.3) * w : 0), y: h + 10, vy: -(mist ? rnd(14, 30) : rnd(26, 96)), vx: rnd(-8, 8),
+          life: 0, max: mist ? rnd(3, 5.5) : rnd(2.2, 5), size: mist ? rnd(40, 90) : rnd(1.6, 4.6), seed: rnd(0, TAU), img: mist ? MIST : (kind > 0.9 ? GOLD : TEAL), mist: mist });
+      }
+      if (acc > 3) acc = 3;
+      g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+      for (i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i]; p.life += dt; var k = p.life / p.max;
+        if (k >= 1 || p.y < -60) { ps[i] = ps[ps.length - 1]; ps.pop(); continue; }
+        p.x += (p.vx + Math.sin(T * 1.3 + p.seed) * (p.mist ? 6 : 16)) * dt; p.y += p.vy * dt;
+        var s = p.mist ? p.size * (1 + k) : p.size * (1 - k * 0.5) * (0.8 + 0.2 * Math.sin(T * 9 + p.seed));
+        g.globalAlpha = Math.min(1, k * 6) * (1 - k) * (p.mist ? 0.9 : 1);
+        g.drawImage(p.img, p.x - s, p.y - s, s * 2, s * 2);
+      }
+      g.globalAlpha = 1;
+    };
+  }
+
+  var hero = $('.hero');
+  if (hero) {
+    sky(hero, $('.hero-fog', hero), { stars: 190, reach: 0.78, aurora: true, auroraGain: 1 });
+    rise(hero, $('.hero-shade', hero));
+    /* the figure and the sky answer the pointer, and the figure never stands quite still */
+    var skyImg = $('.hero-sky img', hero), figImg = $('.hero-figure img', hero), fx = 0, fy = 0;
+    var heroOn = true; new win.IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) kick(); }).observe(hero);
+    layers.push({ get on() { return heroOn; }, draw: function (t) {
+      fx += (pointer.x - fx) * 0.05; fy += (pointer.y - fy) * 0.05;
+      var bob = Math.sin(t / 1900) * 5;
+      if (skyImg) skyImg.style.transform = 'translate3d(' + (-fx * 18).toFixed(2) + 'px,' + (-fy * 12).toFixed(2) + 'px,0) scale(1.03)';
+      if (figImg) figImg.style.transform = 'translate3d(' + (fx * 26).toFixed(2) + 'px,' + (fy * 14 + bob).toFixed(2) + 'px,0)';
+    } });
+    kick();
+  }
+  $$('.page-head').forEach(function (ph) { sky(ph, $('.page-head-words', ph), { stars: 70, reach: 0.9, aurora: true, auroraGain: 0.55 }); });
+  var fin = $('.final'); if (fin) rise(fin, $('.final-words', fin));
+
+  /* ---- a light under the pointer, and a beam along the top that follows the scroll */
+  if (fine) {
+    var light = doc.createElement('div'); light.className = 'fx-light'; light.setAttribute('aria-hidden', 'true'); doc.body.appendChild(light);
+    var lx = 0, ly = 0, tx = 0, ty = 0, lit = false;
+    win.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (!lit) { lit = true; lx = tx; ly = ty; light.classList.add('on'); follow(); } }, { passive: true });
+    doc.addEventListener('pointerleave', function () { light.classList.remove('on'); lit = false; });
+    var follow = function () { if (!lit) return; lx += (tx - lx) * 0.16; ly += (ty - ly) * 0.16; light.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0)'; win.requestAnimationFrame(follow); };
+  }
+  var beam = doc.createElement('div'); beam.className = 'fx-beam'; beam.setAttribute('aria-hidden', 'true'); doc.body.appendChild(beam);
+  var bgs = $$('.beta .bg, .final .bg, .cta .bg'), ticking = false;
+  var onScroll = function () {
+    if (ticking) return; ticking = true;
+    win.requestAnimationFrame(function () {
+      ticking = false;
+      var max = root.scrollHeight - win.innerHeight, vh = win.innerHeight;
+      beam.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, win.scrollY / max) : 0).toFixed(4) + ')';
+      if (!small) bgs.forEach(function (im) {                 // pictures behind a section slide a little slower than the page
+        var r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        im.style.transform = 'translate3d(0,' + (((r.top + r.height / 2) - vh / 2) * -0.08).toFixed(1) + 'px,0) scale(1.14)';
+      });
+    });
+  };
+  win.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- entrances, in turn */
+  var io = new win.IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+  ['.gear', '.boss-pick a', '.orb', '.skills li', '.regions li', '.marks li', '.shots li', '.feat-words', '.beta-panel', '.cta-in', '.class-tabs [role=tab]', 'main details', '.wave-words'].forEach(function (sel) {
+    $$(sel).forEach(function (el) {
+      if (el.classList.contains('reveal')) return;
+      var sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--fxi', String(Math.min(sibs, 9)));
+      el.classList.add('fx-rv'); io.observe(el);
+    });
+  });
+
+  /* ---- a scan line over the art */
+  $$('.class-art, .boss-art, .world-art').forEach(function (el, i) { var s = doc.createElement('i'); s.className = 'fx-scan'; s.setAttribute('aria-hidden', 'true'); s.style.animationDelay = (1 + (i % 5) * 0.7) + 's'; el.appendChild(s); });
+
+  /* ---- cards lean toward the pointer; the main buttons pull toward it */
+  if (fine) {
+    $$('.tier, .tile, .shots a, .gear button').forEach(function (el) {
+      var max = el.matches('.tier') ? 5 : 7;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.classList.add('fx-tilting');
+        el.style.transform = 'perspective(900px) rotateX(' + (-py * max).toFixed(2) + 'deg) rotateY(' + (px * max).toFixed(2) + 'deg) translateZ(0)';
+      });
+      el.addEventListener('pointerleave', function () { el.classList.remove('fx-tilting'); el.style.transform = ''; });
+    });
+    $$('.hero-acts .btn, .cta-in .btn').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.16).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px)'; });
+      b.addEventListener('pointerleave', function () { b.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)'; b.style.transform = ''; win.setTimeout(function () { b.style.transition = ''; }, 500); });
+    });
+  }
+
+  /* ---- the warp: stars stretch toward you for a third of a second, then the next page lands */
+  var warpC = null, warping = false;
+  function warp(go) {
+    if (warping) return; warping = true;
+    warpC = doc.createElement('canvas'); warpC.className = 'fx-warp'; warpC.setAttribute('aria-hidden', 'true'); doc.body.appendChild(warpC);
+    var w = warpC.width = Math.round(win.innerWidth * 0.75), h = warpC.height = Math.round(win.innerHeight * 0.75), g = warpC.getContext('2d'), cx = w / 2, cy = h / 2, st = [], t0 = win.performance.now(), DUR = 330;
+    for (var i = 0; i < 260; i++) st.push({ a: rnd(0, TAU), r: rnd(0.02, 0.5), sp: rnd(0.6, 1.6), c: Math.random() < 0.8 ? '123,255,228' : '255,255,255' });
+    warpC.offsetWidth; warpC.classList.add('go');
+    var done = false, leave = function () { if (!done) { done = true; go(); } };
+    var frame = function (t) {
+      var k = Math.min(1, (t - t0) / DUR), e = k * k, R = Math.max(w, h);
+      g.fillStyle = 'rgba(3,7,8,' + (0.18 + e * 0.5) + ')'; g.fillRect(0, 0, w, h);
+      g.lineCap = 'round';
+      for (var i = 0; i < st.length; i++) {
+        var s = st[i], r0 = s.r * R * (1 + e * 3 * s.sp), r1 = r0 * (1 + 0.08 + e * 1.6 * s.sp), ca = Math.cos(s.a), sa = Math.sin(s.a);
+        g.strokeStyle = 'rgba(' + s.c + ',' + (0.25 + e * 0.75) + ')'; g.lineWidth = 0.8 + e * 2.2;
+        g.beginPath(); g.moveTo(cx + ca * r0, cy + sa * r0); g.lineTo(cx + ca * r1, cy + sa * r1); g.stroke();
+      }
+      if (k > 0.7) { g.fillStyle = 'rgba(200,255,244,' + ((k - 0.7) / 0.3 * 0.55) + ')'; g.fillRect(0, 0, w, h); }
+      if (k < 1) win.requestAnimationFrame(frame); else leave();
+    };
+    win.requestAnimationFrame(frame);
+    win.setTimeout(leave, DUR + 120);                         // the link is followed even if the tab stops drawing
+  }
+  doc.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download') || a.closest('.shots, .boss-pick, .lightbox')) return;
+    var url; try { url = new win.URL(a.href, win.location.href); } catch (x) { return; }
+    if (url.origin !== win.location.origin || !/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === win.location.pathname) return;       // same page: let the browser scroll to the anchor
+    if (/^\/(claim|download|api|admin|checkout|thanks)/.test(url.pathname)) return;   // store actions go straight through
+    e.preventDefault();
+    try { win.sessionStorage.setItem('fx-arrive', '1'); } catch (x) {}
+    warp(function () { win.location.href = url.href; });
+  });
+  win.addEventListener('pageshow', function () { warping = false; if (warpC) { warpC.remove(); warpC = null; } });
+  try { if (win.sessionStorage.getItem('fx-arrive')) { win.sessionStorage.removeItem('fx-arrive'); root.classList.add('fx-arriving'); win.setTimeout(function () { root.classList.remove('fx-arriving'); }, 900); } } catch (x) {}
+})();
