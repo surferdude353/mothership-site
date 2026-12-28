@@ -395,8 +395,8 @@
     layers.push({ get on() { return heroOn; }, draw: function (t) {
       fx += (pointer.x - fx) * 0.05; fy += (pointer.y - fy) * 0.05;
       var bob = Math.sin(t / 1900) * 5;
-      if (skyImg) skyImg.style.transform = 'translate3d(' + (-fx * 18).toFixed(2) + 'px,' + (-fy * 12).toFixed(2) + 'px,0) scale(1.03)';
-      if (figImg) figImg.style.transform = 'translate3d(' + (fx * 26).toFixed(2) + 'px,' + (fy * 14 + bob).toFixed(2) + 'px,0)';
+      /* 2026-12-28, owner: "turn off the wiggle/move on hover". The sky and the figure stand still now */
+      void bob;
     } });
     kick();
   }
