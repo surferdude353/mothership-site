@@ -1,0 +1,262 @@
+/* Mothership site. The page reads and sells without this file; it adds the live seat count and the selectors. */
+(function () {
+  'use strict';
+  var doc = document, body = doc.body, root = doc.documentElement;
+  root.classList.add('js');
+  var $ = function (s, el) { return (el || doc).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
+  var STORE = body.getAttribute('data-store') || '';      /* the store's address when this page is hosted somewhere else; empty on the store itself */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- navigation: plate on scroll, dropdowns by click and keyboard, the phone menu */
+  var nav = $('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    var shut = function (but) { $$('.has-drop.open', nav).forEach(function (li) { if (li !== but) { li.classList.remove('open'); $('button', li).setAttribute('aria-expanded', 'false'); } }); };
+    $$('.has-drop > button', nav).forEach(function (b) {
+      b.addEventListener('click', function () { var li = b.parentNode, on = !li.classList.contains('open'); shut(li); li.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    });
+    doc.addEventListener('click', function (e) { if (!e.target.closest('.has-drop')) shut(); });
+    var burger = $('.burger', nav);
+    var menu = function (on) { nav.classList.toggle('open', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false'); body.style.overflow = on ? 'hidden' : ''; };
+    burger.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) { menu(false); shut(); } });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { shut(); menu(false); } });
+  }
+
+  /* ---- seats: the moon is the counter. Full when every seat is left, new when the wave is sold out */
+  function drawMoon(seats, left) {
+    var lit = $('.moon-lit');
+    if (!lit) return;
+    var k = seats > 0 ? Math.max(0, Math.min(1, left / seats)) : 0;
+    if (k <= 0) { lit.setAttribute('d', 'M0 0'); return; }
+    if (k >= 1) { lit.setAttribute('d', 'M0-50A50 50 0 0 1 0 50A50 50 0 0 1 0-50Z'); return; }
+    var rx = Math.abs(1 - 2 * k) * 50;
+    lit.setAttribute('d', 'M0-50A50 50 0 0 1 0 50A' + rx.toFixed(2) + ' 50 0 0 ' + (k > 0.5 ? 1 : 0) + ' 0-50Z');
+  }
+  function show(st) {
+    body.setAttribute('data-state', st.state);
+    body.setAttribute('data-van', st.vanguard_state);
+    $$('[data-n]').forEach(function (el) {
+      var v = st[el.getAttribute('data-n')];
+      if (v === undefined) return;
+      var pad = +el.getAttribute('data-pad') || 0;
+      v = String(v);
+      while (v.length < pad) v = '0' + v;
+      el.textContent = v;
+    });
+    var m = $('[data-meter]');
+    if (m) { m.style.width = (st.seats ? Math.round(100 * st.left / st.seats) : 0) + '%'; m.parentNode.setAttribute('aria-label', st.left + ' of ' + st.seats + ' seats left'); }
+    drawMoon(st.seats, st.left);
+    if (st.test && STORE && !$('.testmode')) { var tb = doc.createElement('p'); tb.className = 'testmode'; tb.textContent = 'Test mode. No real money moves and nothing here is for sale yet.'; body.insertBefore(tb, body.firstChild); }
+  }
+  var lit = $('.moon-lit');
+  if (lit) {
+    drawMoon(+lit.getAttribute('data-seats'), +lit.getAttribute('data-left'));
+    var miss = 0;
+    var poll = function () {
+      if (doc.hidden || location.protocol === 'file:' || body.classList.contains('nostore')) return;
+      fetch(STORE + '/api/wave', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (st) { miss = 0; show(st); })
+        .catch(function () { if (++miss >= 3) body.setAttribute('data-state', 'paused'); });   // the store cannot be reached: say so, do not show stale seats
+    };
+    setInterval(poll, 20000);
+    doc.addEventListener('visibilitychange', poll);
+    if (STORE) poll();      /* a hosted copy is written as "not open yet"; ask the store how it really is, at once */
+  }
+
+  /* ---- a hosted copy: the store sends people back with ?n=reason, and the reason is said here in words */
+  var note = $('[data-notices]');
+  if (note) {
+    try { var why = JSON.parse(note.getAttribute('data-notices'))[(location.search.match(/[?&]n=([\w-]+)/) || [])[1]]; if (why) { note.textContent = why; note.hidden = false; } } catch (e) {}
+  }
+
+  /* ---- one-of-many selectors (classes, worlds, bosses): links keep working without this */
+  function selector(panels, triggers, key, onClass, hashPrefix) {
+    if (!panels.length) return function () {};
+    var pick = function (id, focus) {
+      var found = false;
+      panels.forEach(function (p) { var on = p.id === id; p.hidden = !on; found = found || on; });
+      if (!found) return false;
+      triggers.forEach(function (t) {
+        var on = key(t) === id;
+        if (onClass) t.classList.toggle(onClass, on);
+        if (t.hasAttribute('aria-selected')) { t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); }
+        if (on && t.tagName === 'A') t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      return true;
+    };
+    triggers.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        if (t.tagName === 'A') { e.preventDefault(); if (history.replaceState) history.replaceState(null, '', '#' + key(t)); }
+        pick(key(t));
+      });
+    });
+    pick(panels[0].id);
+    return pick;
+  }
+  var tabs = $$('.class-tabs [role=tab]');
+  var pickClass = selector($$('.class-panel'), tabs, function (t) { return t.getAttribute('aria-controls'); });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      pickClass(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+  var pickWorld = selector($$('.world'), $$('.orb'), function (t) { return 'world-' + t.getAttribute('data-world'); }, 'on');
+  var pickBoss = selector($$('.boss'), $$('.boss-pick a'), function (t) { return 'boss-' + t.getAttribute('data-boss'); }, 'on');
+  var fromHash = function () {
+    var h = location.hash.slice(1);
+    if (!h) return;
+    var sec = h.indexOf('world-') === 0 && pickWorld(h) ? '#worlds' : h.indexOf('boss-') === 0 && pickBoss(h) ? '#bosses' : null;
+    if (sec) $(sec).scrollIntoView();
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* ---- equipment: one detail panel beside the grid */
+  var grid = $('.gear-grid');
+  if (grid) {
+    var wrap = doc.createElement('div'); wrap.className = 'gear-wrap';
+    var detail = doc.createElement('div'); detail.className = 'gear-detail'; detail.setAttribute('aria-live', 'polite');
+    grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid); wrap.appendChild(detail);
+    var btns = $$('.gear button', grid);
+    var open = function (b) {
+      btns.forEach(function (x) { x.setAttribute('aria-expanded', x === b ? 'true' : 'false'); });
+      detail.innerHTML = doc.getElementById(b.getAttribute('aria-controls')).innerHTML;
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { open(b); }); b.addEventListener('mouseenter', function () { open(b); }); b.addEventListener('focus', function () { open(b); }); });
+    open(btns[0]);
+  }
+
+  /* ---- gallery: filter, then a viewer with keys and swipe */
+  var shots = $$('.shots li');
+  $$('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var cat = b.getAttribute('data-cat');
+      shots.forEach(function (li) { li.hidden = !!cat && li.getAttribute('data-cat') !== cat; });
+    });
+  });
+  var lb = $('.lightbox');
+  if (lb && lb.showModal) {
+    var at = 0, list = [];
+    var put = function (i) {
+      at = (i + list.length) % list.length;
+      var a = list[at], im = $('img', lb);
+      im.src = a.href; im.alt = a.getAttribute('data-cap');
+      $('figcaption b', lb).textContent = a.getAttribute('data-kind');
+      $('figcaption span', lb).textContent = a.getAttribute('data-cap');
+    };
+    $$('.shots a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        list = $$('.shots li:not([hidden]) a');
+        put(list.indexOf(a));
+        lb.showModal();
+      });
+    });
+    $('.lb-close', lb).addEventListener('click', function () { lb.close(); });
+    $('.lb-prev', lb).addEventListener('click', function () { put(at - 1); });
+    $('.lb-next', lb).addEventListener('click', function () { put(at + 1); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') put(at - 1); if (e.key === 'ArrowRight') put(at + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) put(at + (dx < 0 ? 1 : -1)); });
+  }
+
+  /* ---- the list: answer in place, with every state said in words */
+  var form = $('.listform');
+  if (form && location.protocol !== 'file:') {
+    var say = $('.say', form), input = $('input', form);
+    var words = { joined: 'You are on the list. We will email you when the next wave opens, and nothing else.', already: 'You were already on the list. You will hear the moment it opens.',
+      'bad-email': 'That does not look like an email address. Check it and try again.', slow: 'That is a lot of sign-ups from one place. Try again in a few minutes.' };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(input.value.trim())) { say.className = 'say bad'; say.textContent = words['bad-email']; input.focus(); return; }
+      form.classList.add('busy'); say.className = 'say'; say.textContent = 'Adding you to the list...';
+      fetch(STORE + '/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: 'email=' + encodeURIComponent(input.value.trim()) })
+        .then(function (r) { return r.json(); })
+        .then(function (o) { var ok = o.status === 'joined' || o.status === 'already'; say.className = ok ? 'say' : 'say bad'; say.textContent = words[o.status] || words.slow; if (ok) input.value = ''; })
+        .catch(function () { say.className = 'say bad'; say.textContent = 'We could not reach the list just now. Nothing was saved. Try again in a minute.'; })
+        .then(function () { form.classList.remove('busy'); });
+    });
+  }
+
+  /* ---- the refund form: answer in place. It files a request; a person does the refund */
+  var rf = $('.refundform');
+  if (rf) {
+    var rsay = $('.say', rf), rem = $('input[name=email]', rf);
+    var rwords = { asked: 'We have your request. A person checks it against the policy, and you get an email when the money is on its way back to your card.',
+      'bad-email': 'That does not look like an email address. Use the one you bought with.', slow: 'That is a lot of requests from one place. Try again in a few minutes.' };
+    rf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (location.protocol === 'file:') { rsay.className = 'say'; rsay.textContent = 'This is the preview. The form sends on the live site.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(rem.value.trim())) { rsay.className = 'say bad'; rsay.textContent = rwords['bad-email']; rem.focus(); return; }
+      var body = ['email', 'order', 'reason', 'website'].map(function (k) { return k + '=' + encodeURIComponent((rf.elements[k].value || '').trim()); }).join('&');
+      rf.classList.add('busy'); rsay.className = 'say'; rsay.textContent = 'Sending your request...';
+      fetch(STORE + '/refund-request', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (o) { var ok = o.status === 'asked'; rsay.className = ok ? 'say' : 'say bad'; rsay.textContent = rwords[o.status] || rwords.slow; if (ok) rf.classList.add('sent'); })
+        .catch(function () { rsay.className = 'say bad'; rsay.textContent = 'We could not send it just now. Nothing was saved. Try again in a minute.'; })
+        .then(function () { rf.classList.remove('busy'); });
+    });
+  }
+
+  /* ---- motion: entrances and a slow parallax on the hero. None of it when the visitor asks for less motion */
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('main h2, .feat-art, .tier, .tile, .road li').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    var layers = $$('.hero [data-depth]'), hero = $('.hero'), tick = false;
+    if (layers.length && window.innerWidth > 980) {
+      window.addEventListener('scroll', function () {
+        if (tick) return; tick = true;
+        requestAnimationFrame(function () {
+          tick = false;
+          var y = window.scrollY;
+          if (y > hero.offsetHeight) return;
+          layers.forEach(function (l) { l.style.transform = 'translate3d(0,' + (y * +l.getAttribute('data-depth')).toFixed(1) + 'px,0)'; });
+        });
+      }, { passive: true });
+    }
+  }
+
+  /* ---- trailer: only loaded when asked for */
+  var film = $('dialog.film'), play = $('[data-film]');
+  if (film && play && film.showModal) {
+    play.addEventListener('click', function () {
+      var f = doc.createElement('iframe');
+      f.src = play.getAttribute('data-film') + '?autoplay=1&rel=0'; f.allow = 'autoplay; fullscreen'; f.title = 'Trailer';
+      $('.film-frame', film).replaceChildren(f); film.showModal();
+    });
+    film.addEventListener('close', function () { $('.film-frame', film).replaceChildren(); });
+    $('[data-close]', film).addEventListener('click', function () { film.close(); });
+  }
+
+  /* ---- after paying: wait for Stripe's word, then show the claim code */
+  var wait = $('[data-wait]');
+  if (wait) {
+    var tries = 0;
+    var ask = function () {
+      fetch('/api/order?session_id=' + encodeURIComponent(wait.getAttribute('data-wait')), { cache: 'no-store' }).then(function (r) { return r.json(); })
+        .then(function (o) {
+          if (o.status !== 'held') { location.reload(); return; }
+          if (++tries < 60) setTimeout(ask, 2000);
+          else wait.textContent = 'This is taking longer than usual. Your payment is safe: your receipt email has your code, and this page will show it when you reload.';
+        }).catch(function () { setTimeout(ask, 4000); });
+    };
+    setTimeout(ask, 1500);
+  }
+  /* ---- claim form: "password again" only matters for a new player */
+  var again = $('.newonly');
+  if (again) {
+    var sync = function () { var isNew = $('input[name=mode]:checked').value === 'new'; again.hidden = !isNew; $('input', again).required = isNew; };
+    $$('input[name=mode]').forEach(function (r) { r.addEventListener('change', sync); });
+    sync();
+  }
+})();
