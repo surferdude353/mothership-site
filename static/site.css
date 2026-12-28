@@ -257,7 +257,7 @@ dd{margin:0;color:var(--text2)}
 .raids{margin-top:clamp(2rem,5vw,4rem);padding:clamp(1.4rem,3vw,2.6rem);border:1px dashed var(--line-hi);background:var(--panel)}
 .raid-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.4rem 0}
 .raid-pair h4{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.4rem);color:var(--text)}
-.raids>p{color:var(--text2);max-width:70ch;margin:0}
+.raids>p{color:var(--text2);max-width:none;margin:0}
 
 /* ---- equipment */
 .gear-grid{list-style:none;margin:2.6rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
@@ -380,7 +380,7 @@ dialog{color:var(--text)}
 main>section.page-head{position:relative;max-width:none;padding:0;min-height:clamp(340px,46vh,560px);display:flex;align-items:flex-end;overflow:hidden}
 .page-head::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,7,8,.92),rgba(3,7,8,.55) 55%,rgba(3,7,8,.35)),linear-gradient(180deg,rgba(3,7,8,.7),transparent 35%,var(--void) 100%)}
 .page-head-words{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto;padding:7rem var(--pad) clamp(1.5rem,4vw,3rem)}
-.page-head h1{font-size:clamp(3rem,2rem + 5vw,6rem);line-height:.92;max-width:16ch;text-shadow:0 4px 40px rgba(3,7,8,.8)}
+.page-head h1{font-size:clamp(2.4rem,1.7rem + 2.6vw,4rem);line-height:.94;max-width:22ch;text-shadow:0 4px 40px rgba(3,7,8,.8)}
 .page-head .lede{max-width:44rem;margin:1.2rem 0 0;color:var(--text2)}
 .inner main>section:nth-child(2){padding-top:clamp(2rem,5vw,4rem)}
 .inner .class-box,.inner .map-box,.inner .boss-box,.inner .gear-grid,.inner .road,.inner .support-cols{margin-top:0}
@@ -558,11 +558,6 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 @keyframes fx-materialise{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(4%) scale(1.03);filter:brightness(3) saturate(0)}35%{opacity:1;transform:translateX(-.6%)}45%{transform:translateX(.8%)}55%{transform:translateX(-.3%);filter:brightness(1.5) saturate(.6)}100%{clip-path:inset(0);transform:none}}
 @keyframes fx-open{from{opacity:0;clip-path:inset(0 50% 0 50%);filter:brightness(1.8)}to{opacity:1;clip-path:inset(0)}}
 
-/* a scan line that passes over character, boss and world art */
-.fx-scan{position:absolute;left:0;right:0;top:0;height:22%;pointer-events:none;z-index:2;opacity:0;background:linear-gradient(180deg,transparent,rgba(123,255,228,.10) 70%,rgba(123,255,228,.55) 98%,transparent);mix-blend-mode:screen;animation:fx-scan 6.5s 1s linear infinite}
-.fx .class-art,.fx .boss-art,.fx .world-art{position:relative;overflow:hidden}
-@keyframes fx-scan{0%{transform:translateY(-110%);opacity:0}8%{opacity:1}42%{opacity:1}50%,100%{transform:translateY(520%);opacity:0}}
-
 /* cards lean toward the pointer and catch the light */
 .fx .tier,.fx .tile,.fx .shots a,.fx .gear button{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1),filter .3s,border-color .2s,box-shadow .3s}
 .fx .fx-tilting{transition:transform .08s linear,filter .3s,border-color .2s,box-shadow .3s}
@@ -585,5 +580,56 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 .fx.fx-arriving main{animation:fx-land .7s cubic-bezier(.16,1,.3,1) both}
 @keyframes fx-land{from{opacity:0;filter:brightness(2.4) blur(6px)}to{opacity:1;filter:none}}
 
+
+/* ---- each boss stands in front of the place it lives: its biome, its world or its arena */
+.boss-art{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,44vw,560px);clip-path:polygon(var(--bevel) 0,100% 0,100% calc(100% - var(--bevel)),calc(100% - var(--bevel)) 100%,0 100%,0 var(--bevel))}
+.boss-art::before{content:"";position:absolute;inset:-6%;z-index:-2;background:var(--bd) center/cover no-repeat;filter:blur(1.5px) brightness(.82) saturate(1.2)}
+.boss-art::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(75% 65% at 50% 60%,rgba(3,7,8,0),rgba(3,7,8,.55) 100%),linear-gradient(180deg,rgba(3,7,8,.3),transparent 30%,transparent 66%,rgba(3,7,8,.8))}
+.boss-art img{position:relative}
+.fx .boss:not([hidden]) .boss-art::before{animation:fx-drift 24s ease-in-out infinite alternate}
+#boss-b05 .boss-art{--bd:url(images/backgrounds/journey-1600.webp)}
+#boss-b03 .boss-art{--bd:url(images/environments/p1-bloom-1200.webp)}
+#boss-b04 .boss-art{--bd:url(images/environments/play-ruins-1280.webp)}
+#boss-b02 .boss-art{--bd:url(images/environments/play-crystal-1280.webp)}
+#boss-b01 .boss-art{--bd:url(images/environments/p1-volcanic-1200.webp)}
+#boss-b06 .boss-art{--bd:url(images/environments/play-ruins-fight-1280.webp)}
+#boss-b07 .boss-art{--bd:url(images/backgrounds/citadel-night-1600.webp)}
+#boss-b08 .boss-art{--bd:url(images/environments/carmine-ribs-1200.webp)}
+#boss-b09 .boss-art{--bd:url(images/environments/stander-cathedral-1200.webp)}
+#boss-b10 .boss-art{--bd:url(images/environments/stander-feet-1200.webp)}
+#boss-b11 .boss-art{--bd:url(images/environments/stander-feet-1200.webp)}
+#boss-r01 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
+#boss-r02 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
+#boss-r03 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
+#boss-r04 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
+#boss-r05 .boss-art{--bd:url(images/environments/concourse-1200.webp)}
+#boss-r06 .boss-art{--bd:url(images/environments/crucible-vorakh-1200.webp)}
+#boss-r07 .boss-art{--bd:url(images/environments/gate-room-1200.webp)}
+
+/* ---- the footer: the page ends on a horizon */
+.foot{position:relative;isolation:isolate;overflow:hidden;border-top:0;padding-top:clamp(3.5rem,6vw,6rem);padding-bottom:clamp(10rem,23vw,21rem);background:linear-gradient(180deg,var(--void) 0,#040d0e 45%,#061a18 100%)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal) 30%,var(--teal-hi) 50%,var(--teal) 70%,transparent);box-shadow:0 0 18px var(--teal),0 0 60px rgba(72,245,208,.35)}
+.foot::after{content:"";position:absolute;left:50%;top:calc(100% - clamp(4.5rem,10vw,9.5rem));width:max(230vw,2200px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 0,#104a43 0,#06211e 9%,#030b0b 26%,#020607 60%);
+  box-shadow:0 0 0 1px rgba(123,255,228,.6),0 -4px 26px rgba(72,245,208,.55),0 -24px 110px rgba(72,245,208,.28),0 -70px 240px rgba(72,245,208,.12),inset 0 26px 90px rgba(72,245,208,.22)}
+.foot-top{align-items:flex-start;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.foot .logo-mark{width:58px;height:58px;filter:drop-shadow(0 0 14px rgba(72,245,208,.45))}
+.foot .label{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
+.foot .label::after{content:"";flex:1;min-width:2.5rem;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.foot nav a{position:relative;padding:.34rem 0;transition:color .25s,padding-left .35s cubic-bezier(.16,1,.3,1),text-shadow .25s}
+.foot nav a::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--teal);transform:rotate(45deg) scale(0);box-shadow:0 0 10px var(--teal);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.foot nav a:hover,.foot nav a:focus-visible{padding-left:1.1rem;color:var(--teal-hi);text-shadow:0 0 18px rgba(72,245,208,.5)}
+.foot nav a:hover::before,.foot nav a:focus-visible::before{transform:rotate(45deg) scale(1)}
+.foot .fine{position:relative;text-align:center;margin-inline:auto;color:var(--text2)}
+.foot .fine:first-of-type{margin-top:clamp(1rem,3vw,2.5rem)}
+.fx-word{position:absolute;left:50%;bottom:clamp(2.6rem,7.2vw,7rem);transform:translateX(-50%);margin:0;z-index:-2;white-space:nowrap;pointer-events:none;user-select:none;
+  font:700 clamp(3.6rem,15.5vw,18rem)/.8 var(--display);letter-spacing:.06em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(123,255,228,.30);
+  background:linear-gradient(180deg,rgba(123,255,228,.20),rgba(72,245,208,.04) 70%,transparent);-webkit-background-clip:text;background-clip:text;animation:fx-wordglow 6s ease-in-out infinite alternate}
+@keyframes fx-wordglow{from{filter:drop-shadow(0 0 0 rgba(72,245,208,0))}to{filter:drop-shadow(0 0 26px rgba(72,245,208,.35))}}
+.foot .fx-sky{z-index:-3}
+.fx-top{position:absolute;left:var(--pad);top:calc(clamp(3.5rem,6vw,6rem) + 96px);display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.5rem 1rem;background:rgba(6,24,27,.7);border:1px solid var(--line-hi);color:var(--text);cursor:pointer;font:600 .8rem var(--tech);letter-spacing:.14em;text-transform:uppercase;transition:border-color .25s,color .25s,box-shadow .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.fx-top:hover,.fx-top:focus-visible{border-color:var(--teal);color:var(--teal-hi);box-shadow:0 0 24px rgba(72,245,208,.35);transform:translateY(-3px)}
+.fx-top i{width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
+@media (max-width:980px){.fx-top{position:static;margin:0 0 1.5rem}.foot{padding-bottom:clamp(8rem,34vw,12rem)}}
 @media (max-width:980px){.fx-light{display:none}.hero-figure::before{inset:14% 10% 0}}
-@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-scan,.fx-warp{display:none!important}}
+@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-word,.fx-top{display:none!important}}
