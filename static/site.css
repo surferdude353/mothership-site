@@ -110,13 +110,6 @@ body:not([data-van=soldout]) .van-gone{display:none!important}
 .play::before{content:"";width:44px;height:44px;border-radius:50%;border:2px solid var(--teal)}
 .play::after{content:"";position:absolute;left:18px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left:13px solid var(--text)}
 
-/* ---- availability: a plated bar under the hero */
-.wave{position:relative;background:linear-gradient(180deg,#0d1c20,#081417);border-block:1px solid var(--line-hi)}
-.wave::before,.wave::after{content:"";position:absolute;left:var(--pad);right:var(--pad);height:1px;background:linear-gradient(90deg,transparent,rgba(232,184,92,.5) 12%,rgba(232,184,92,.5) 88%,transparent)}
-.wave::before{top:6px}.wave::after{bottom:6px}
-.wave-in{display:flex;align-items:center;gap:clamp(1.2rem,4vw,3rem);max-width:1100px;margin:0 auto;padding:clamp(1.4rem,3vw,2.2rem) var(--pad)}
-.moon{flex:none;width:clamp(76px,10vw,112px);filter:drop-shadow(0 0 18px rgba(200,235,225,.25))}
-.wave-words{flex:1;border-left:1px solid var(--line-hi);padding-left:clamp(1.2rem,4vw,3rem);min-width:0}
 .wave-line{font:600 clamp(1.7rem,1.3rem + 1.8vw,2.6rem)/1.05 var(--display);letter-spacing:.02em;margin:0 0 .7rem}
 .wave-line b{color:var(--gold-hi);font-weight:700}
 .meter{height:12px;background:repeating-linear-gradient(90deg,#17323a 0 6px,transparent 6px 9px);margin:0 0 .7rem}
@@ -125,7 +118,7 @@ body:not([data-van=soldout]) .van-gone{display:none!important}
 .wave-sub{margin:0;color:var(--text2);font-size:.95rem}
 
 main>section{padding:clamp(4rem,9vw,8rem) var(--pad) 0;max-width:var(--max);margin:0 auto}
-main>section.hero,main>section.wave{padding:0;max-width:none}
+main>section.hero{padding:0;max-width:none}
 .notice{margin:2rem auto 0;padding:.9rem 1.1rem;border-left:4px solid var(--gold);background:var(--titan);max-width:60rem}
 
 /* ---- tiers: three collector panels with cut corners. The outline is the panel's own background showing round a 1px inset */
@@ -490,8 +483,6 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
   .beta-panel{margin:0}
 }
 @media (max-width:520px){
-  .wave-in{flex-direction:column;align-items:flex-start}
-  .wave-words{border-left:0;padding-left:0;width:100%}
   .skills{grid-template-columns:1fr}
   .regions{grid-template-columns:1fr 1fr;gap:.2rem 1rem}
   .ruled::before,.ruled::after{flex-basis:1.5rem}
@@ -704,8 +695,7 @@ body:not(.plain){background:var(--void)}
 .seam::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(max(1150px,100vw)*.1);transform:translateY(-50%);background:url(images/forge/band-icon.webp) 50% 50%/max(1150px,100vw) auto no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.8))}
 .seam::after{content:"";position:absolute;left:50%;top:0;width:150px;height:120px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(72,245,208,.16),rgba(72,245,208,.08) 55%,transparent);mix-blend-mode:screen;animation:fx-breathe 3.6s ease-in-out infinite alternate;animation-name:forge-glow}
 @keyframes forge-glow{from{opacity:.4}to{opacity:1}}
-.tiers+.seam,.explore+.seam,main>section:not(.wave):not(.page-head):not(.filmed):not(.hero):not(#beta):not(#join)+.seam{margin-top:clamp(5.5rem,8vw,8rem)}
-.wave+.seam{margin-top:0}.wave-in{padding-bottom:clamp(2.6rem,4vw,3.6rem)}
+.tiers+.seam,.explore+.seam,main>section:not(.page-head):not(.filmed):not(.hero):not(#beta):not(#join)+.seam{margin-top:clamp(5.5rem,8vw,8rem)}
 .inner main>.page-head+.seam+section{padding-top:clamp(4rem,7vw,6.5rem)}
 
 /* panels: a bolted frame over the edge of anything that was a box */
@@ -771,11 +761,7 @@ body:not(.plain){background:var(--void)}
 .drop{background:linear-gradient(180deg,#1b2327,#0d1315);border-color:var(--gun-line);border-top-color:var(--teal)}
 @media (min-width:1181px){.menu>li>a,.menu>li>button{white-space:nowrap}.menu{gap:clamp(.75rem,1.45vw,2rem)}.nav,.nav nav{gap:1.2rem}}
 @media (min-width:1181px) and (max-width:1500px){.menu>li>a,.menu>li>button{font-size:.86rem;letter-spacing:.05em}}
-.wave,main>section.cta{background:linear-gradient(100deg,transparent 40%,rgba(170,200,205,.10) 48%,transparent 56%),linear-gradient(180deg,#1d2529,#0d1315);border:0}
-.wave::after{display:none}
-.wave::before{left:0;right:0;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x;z-index:2}
-.wave::before{top:-7px}
-.wave-words{border-left-color:var(--gun-line)}
+main>section.cta{background:linear-gradient(100deg,transparent 40%,rgba(170,200,205,.10) 48%,transparent 56%),linear-gradient(180deg,#1d2529,#0d1315);border:0}
 main>section.cta{position:relative}
 .cta::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;background:url(images/forge/rail.webp) 50% 50%/auto 14px repeat-x}
 
@@ -810,29 +796,30 @@ main>section#beta.beta,main>section#join.final{margin-top:0}
 
 .nav-acts .link{color:var(--text)}
 @media (min-width:1181px) and (max-width:1270px){.nav-acts .link{display:none}}
-/* GATE (2026-12-28, owner on the wave line: "this looks like shit.. make it look SICK AS FUCK"). The band is the gate itself: a storm in a steel ring (GATE in site.js draws it), Xyrath coming through it, and the wave in plate metal */
-main>section.wave{position:relative;isolation:isolate;overflow-x:clip;overflow-y:visible;background:#020506;min-height:clamp(480px,46vw,680px);display:flex;align-items:center}
-.gate{position:absolute;inset:0;width:100%;height:100%;z-index:-3;background:radial-gradient(circle at 70% 46%,rgba(72,245,208,.5) 0,rgba(110,70,220,.28) 16%,transparent 34%)}
-.gate-beast{clip-path:inset(-10% -10% -10% 4%);position:absolute;z-index:-2;right:max(-4vw,calc(50% - 860px));bottom:7%;width:min(60vw,980px);height:auto;filter:brightness(1.2) contrast(1.08) saturate(1.2) drop-shadow(0 0 2px rgba(150,255,235,.8)) drop-shadow(0 0 26px rgba(120,90,255,.55));animation:gate-breathe 6s ease-in-out infinite alternate;transform-origin:45% 100%}
-@keyframes gate-breathe{from{transform:none}to{transform:translateY(-7px) scale(1.012)}}
-.gate-floor{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 72%,rgba(2,5,6,.85) 96%),linear-gradient(90deg,#020506 4%,rgba(2,5,6,.86) 26%,rgba(2,5,6,.2) 52%,transparent 66%)}
-.wave .wave-in{width:100%;max-width:1560px;padding-block:clamp(2.6rem,5vw,4.5rem);align-items:center}
-.wave .wave-words{border:0;padding:0;max-width:640px}
-.wave-tag{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;font:600 .95rem/1 var(--tech);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-hi);text-shadow:0 0 14px rgba(72,245,208,.7)}
-.wave .wave-line{font-size:clamp(2.4rem,1.6rem + 3vw,4.4rem);line-height:.95;text-transform:uppercase;margin-bottom:1rem;text-shadow:0 3px 14px #000}
-.wl-big{display:block;width:max-content;max-width:100%;font-weight:700;font-size:clamp(6.2rem,3rem + 12.4vw,14rem);line-height:.8;letter-spacing:-.015em;padding:.04em .06em .06em 0;
+/* GATE (2026-12-28, owner: "make it look SICK AS FUCK", then "combine the two sections into one"). The top of the home page: a storm in a steel ring (GATE in site.js draws it), the boss of this visit in front of it, the wave in plate metal and the way in */
+.gate{position:absolute;inset:0;width:100%;height:100%;background:#020506 radial-gradient(circle at 72% 48%,rgba(72,245,208,.5) 0,rgba(110,70,220,.28) 18%,transparent 38%)}
+.hero .hero-fog{background:none;animation:none}
+.hero-figure::before{display:none}
+.hero .hero-figure img{filter:brightness(1.12) contrast(1.07) drop-shadow(0 0 2px rgba(150,255,235,.75)) drop-shadow(0 0 30px rgba(110,90,255,.45))}
+.hero-shade{background:linear-gradient(90deg,rgba(2,5,6,.94) 0,rgba(2,5,6,.8) 30%,rgba(2,5,6,.25) 50%,transparent 62%),linear-gradient(180deg,rgba(3,7,8,.55) 0,transparent 16%,transparent 84%,var(--void) 100%)}
+.wave-line{font-size:inherit;margin:0;text-transform:uppercase;line-height:.9}
+.wl-big{display:block;width:max-content;max-width:100%;font-weight:700;font-size:clamp(6rem,min(2.6rem + 9.6vw,26vh),12.5rem);line-height:.8;letter-spacing:-.015em;padding:.05em .06em .07em 0;
   background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat 160% 0/260% 100%,linear-gradient(180deg,#fff 4%,#dff7f1 24%,#8fb3b2 47%,#2c4a4d 52%,#86aeab 60%,#e9fff9 88%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #0b1a1c) drop-shadow(0 7px 0 #071113) drop-shadow(0 0 30px rgba(72,245,208,.5));animation:gate-shine 5.5s ease-in-out infinite}
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #0b1a1c) drop-shadow(0 7px 0 #071113) drop-shadow(0 0 30px rgba(72,245,208,.45));animation:gate-shine 5.5s ease-in-out infinite}
 @keyframes gate-shine{0%,55%{background-position:160% 0,0 0}80%,100%{background-position:-60% 0,0 0}}
-.wl-not{display:block;margin-top:.28em;color:#d9fff6;font-weight:600;font-size:clamp(1.9rem,1.2rem + 2.3vw,3.4rem);letter-spacing:.05em;text-shadow:0 0 6px rgba(72,245,208,.9),0 0 26px rgba(72,245,208,.75),0 0 60px rgba(72,245,208,.5);animation:gate-neon 7s linear infinite}
+.wl-not{display:block;margin-top:.26em;color:#d9fff6;font-weight:600;font-size:clamp(1.8rem,1.1rem + 2vw,3rem);line-height:1;letter-spacing:.05em;text-shadow:0 0 6px rgba(72,245,208,.9),0 0 26px rgba(72,245,208,.75),0 0 60px rgba(72,245,208,.5);animation:gate-neon 7s linear infinite}
 @keyframes gate-neon{0%,41%,43.5%,46%,100%{opacity:1}42%{opacity:.35}45%{opacity:.6}}
-.wave .wave-sub{font-size:clamp(1rem,.95rem + .25vw,1.15rem);color:var(--text);max-width:34em;text-shadow:0 1px 8px #000}
-.wave-acts{margin:1.5rem 0 0}.wave-acts:empty{display:none}
+.wave .meter{margin-top:1rem;max-width:28rem}
+.hero h1{font-size:clamp(1.55rem,1.15rem + 1.5vw,2.7rem);line-height:1.02;margin:clamp(1rem,2.6vh,1.7rem) 0 .5rem;max-width:22em}
+.hero .lede{margin-bottom:.35rem;font-size:clamp(1rem,.95rem + .25vw,1.15rem)}
+.hero .wave-sub{margin-bottom:1.5rem;font-size:clamp(1rem,.95rem + .25vw,1.15rem);color:var(--text)}
+.hero-words{padding-top:7rem;padding-bottom:3.5rem}
+@media (min-width:901px){.hero-figure{bottom:7%}.hero-figure:has(img[src*="xyrath"]),.hero-figure:has(img[src*="vorakh"]),.hero-figure:has(img[src*="choirmaster"]){bottom:7%}}
 @media (max-width:900px){
-  main>section.wave{min-height:0;align-items:flex-end;padding-top:min(74vw,430px)!important}
-  .gate{height:min(108vw,640px)}
-  .gate-beast{right:-9vw;top:min(14vw,90px);bottom:auto;width:112vw;max-width:680px}
-  .gate-floor{background:linear-gradient(180deg,transparent min(44vw,250px),rgba(2,5,6,.72) min(78vw,450px),#020506 min(108vw,640px))}
-  .wave .wave-in{padding-top:0}
+  main>section.hero{min-height:0;padding-top:min(94vw,570px)}
+  .hero-figure{top:80px;height:min(78vw,470px);width:92vw}
+  .gate{height:min(140vw,840px)}
+  .hero-shade{background:linear-gradient(180deg,rgba(3,7,8,.4) 0,transparent 90px,transparent min(78vw,470px),rgba(2,5,6,.82) min(106vw,640px),#020506 min(138vw,828px))}
+  .hero-words{padding-top:0}
 }
-@media (prefers-reduced-motion:reduce){.gate-beast,.wl-big,.wl-not{animation:none}}
+@media (prefers-reduced-motion:reduce){.wl-big,.wl-not{animation:none}}

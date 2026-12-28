@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="static/images/logos/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="static/images/logos/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="static/fonts/barlow-condensed-latin-700-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="static/images/hero/space-1600.webp" imagesrcset="static/images/hero/space-900.webp 900w, static/images/hero/space-1600.webp 1600w, static/images/hero/space-2200.webp 2200w" imagesizes="100vw">
 <link rel="stylesheet" href="static/site.css">
 </head>
 <body class="nostore home" data-state="soon" data-van="soon" data-store="">
@@ -30,45 +29,29 @@
 </header>
 <main id="main">
 <section class="hero" aria-label="Founder's Access">
-  <div class="hero-sky" data-depth="0.12"><img src="static/images/hero/space-900.webp" srcset="static/images/hero/space-900.webp 900w, static/images/hero/space-1600.webp 1600w, static/images/hero/space-2200.webp 2200w" sizes="100vw" alt="" width="2200" height="1320" fetchpriority="high" decoding="async"></div>
+  <canvas class="gate" aria-hidden="true"></canvas>
   <div class="hero-fog" aria-hidden="true"></div>
   <div class="hero-figure" data-depth="0.28"><img data-rot="boss-krypton3|Krypton-9, the foundry;boss-xyrath4|Xyrath, of the crystal storm;boss-dominion-open|Dominion, the Machine God;boss-choirmaster3|The Choirmaster;boss-titanus3|Titanus;boss-vorakh3|Vorakh, the Worldbreaker" sizes="(max-width: 900px) 90vw, 52vw" alt="" width="1600" height="2000" fetchpriority="high"><noscript><img src="static/images/hero/boss-dominion.webp" alt="Dominion, the Machine God" width="1600" height="2000"></noscript></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-words">
-    <p class="status"><i class="pulse" aria-hidden="true"></i><span>Closed beta</span><span class="slash">/</span><span>Wave <b data-n="wave" data-pad="2">01</b></span>
+    <p class="status"><i class="pulse" aria-hidden="true"></i><span>Founder's Access</span><span class="slash">/</span><span>Closed beta</span>
       <span class="status-state" data-show="limited">Almost full</span><span class="status-state" data-show="soldout">Sold out</span><span class="status-state" data-show="soon">Opening soon</span><span class="status-state" data-show="paused busy">On hold</span></p>
+    <div class="wave" aria-live="polite" aria-label="Beta availability">
+      <p class="wave-line"><span class="wl-big">Wave <span data-n="wave">1</span></span>
+        <span class="wl-not" data-show="soon">is not open yet</span><span class="wl-not" data-show="open limited busy"><b data-n="left">0</b> of <span data-n="seats">0</span> seats left</span><span class="wl-not" data-show="soldout">is sold out</span><span class="wl-not" data-show="paused">Checkout is closed for a moment</span></p>
+      <div class="meter" data-show="open limited busy soldout" role="img" aria-label="0 of 0 seats left"><i style="width:0%" data-meter></i></div>
+    </div>
     <h1 data-show="open limited busy">Play the beta tonight. Own the game at release.</h1>
     <h1 data-show="soldout soon paused">The beta opens in waves. Own the game at release.</h1>
-    <p class="lede" data-show="open limited busy">Founder's Access includes the closed beta now and the full game at launch.</p>
-    <p class="lede" data-show="soldout soon paused">Founder's Access includes the closed beta and the full game at launch. We open a wave when there is server room for everyone in it.</p>
-    <p class="hero-acts"><a class="btn btn-solid" href="#tiers" data-show="open limited busy paused">Choose your tier</a><a class="btn btn-solid" href="#join" data-show="soldout soon">Join the next wave</a></p>
-  </div>
-</section>
-<section class="wave" aria-live="polite" aria-label="Beta availability">
-  <canvas class="gate" aria-hidden="true"></canvas>
-  <img class="gate-beast" src="static/images/hero/boss-xyrath4.webp" srcset="static/images/hero/boss-xyrath4-560.webp 560w, static/images/hero/boss-xyrath4.webp 1730w" sizes="(max-width: 900px) 100vw, 62vw" alt="Xyrath, of the crystal storm, coming through the gate" width="1730" height="774" loading="lazy">
-  <div class="gate-floor" aria-hidden="true"></div>
-  <div class="wave-in">
-    <svg class="moon" data-show="open limited busy" viewBox="-52 -52 104 104" role="img" aria-label="Seats left in this wave, shown as a waning moon">
-      <defs><radialGradient id="mg" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#f4f0e6"/><stop offset=".55" stop-color="#b9c6c2"/><stop offset="1" stop-color="#6f7f80"/></radialGradient><clipPath id="mc"><path class="moon-lit" d="M0-50A50 50 0 0 1 0 50A50 50 0 0 1 0-50Z" data-seats="0" data-left="0"/></clipPath></defs>
-      <circle r="50" fill="#0c1a1e"/><circle r="50" fill="none" stroke="#2b4046"/>
-      <g clip-path="url(#mc)"><circle r="50" fill="url(#mg)"/><g fill="#5f7072" opacity=".5"><circle cx="-18" cy="-20" r="9"/><circle cx="14" cy="-28" r="5"/><circle cx="22" cy="6" r="11"/><circle cx="-8" cy="18" r="6"/><circle cx="-30" cy="8" r="4"/><circle cx="6" cy="34" r="5"/><circle cx="32" cy="-14" r="3"/></g></g>
-    </svg>
-    <div class="wave-words">
-      <p class="wave-tag"><i class="pulse" aria-hidden="true"></i>Founder's Access</p>
-      <p class="wave-line" data-show="open limited busy"><b data-n="left">0</b> of <span data-n="seats">0</span> seats left in Wave <span data-n="wave">1</span></p>
-      <p class="wave-line" data-show="soldout">Wave <span data-n="wave">1</span> is sold out</p>
-      <p class="wave-line" data-show="soon"><span class="wl-big">Wave <span data-n="wave">1</span></span> <span class="wl-not">is not open yet</span></p>
-      <p class="wave-line" data-show="paused">Checkout is closed for a moment</p>
-      <div class="meter" data-show="open limited busy soldout" role="img" aria-label="0 of 0 seats left"><i style="width:0%" data-meter></i></div>
-      <p class="wave-sub" data-show="open">Vanguard: <span data-n="vanguard_left">0</span> of <span data-n="vanguard_seats">0</span> numbered seats left. A seat is yours when your payment goes through.</p>
-      <p class="wave-sub" data-show="limited">This wave is nearly full. Vanguard: <span data-n="vanguard_left">0</span> of <span data-n="vanguard_seats">0</span> left.</p>
-      <p class="wave-sub" data-show="busy">Every seat left is in someone's checkout right now. One may free up within 30 minutes.</p>
-      <p class="wave-sub" data-show="soldout">We are getting the servers ready. <a href="#join">Join the list</a> and you hear first.</p>
-      <p class="wave-sub" data-show="soon">We are getting the servers ready. Join the Discord and you hear the moment it opens.</p>
-      <p class="wave-sub" data-show="paused">Nothing is wrong with your seat. Try again shortly, or <a href="#join">join the list</a> and we will write to you.</p>
-      <p class="hero-acts wave-acts" data-show="soldout soon"><a class="btn btn-solid" href="https://discord.gg/KtacU5acUN" rel="noopener">Join the Discord</a></p>
-    </div>
+    <p class="lede" data-show="open limited busy paused">Founder's Access includes the closed beta now and the full game at launch.</p>
+    <p class="lede" data-show="soldout soon">Founder's Access includes the closed beta and the full game at launch.</p>
+    <p class="wave-sub" data-show="open">Vanguard: <span data-n="vanguard_left">0</span> of <span data-n="vanguard_seats">0</span> numbered seats left. A seat is yours when your payment goes through.</p>
+    <p class="wave-sub" data-show="limited">This wave is nearly full. Vanguard: <span data-n="vanguard_left">0</span> of <span data-n="vanguard_seats">0</span> left.</p>
+    <p class="wave-sub" data-show="busy">Every seat left is in someone's checkout right now. One may free up within 30 minutes.</p>
+    <p class="wave-sub" data-show="soldout">We are getting the servers ready. <a href="#join">Join the list</a> and you hear first.</p>
+    <p class="wave-sub" data-show="soon">We are getting the servers ready. Join the Discord and you hear the moment it opens.</p>
+    <p class="wave-sub" data-show="paused">Nothing is wrong with your seat. Try again shortly, or <a href="#join">join the list</a> and we will write to you.</p>
+    <p class="hero-acts"><a class="btn btn-solid" href="#tiers" data-show="open limited busy paused">Choose your tier</a><a class="btn btn-solid" href="https://discord.gg/KtacU5acUN" rel="noopener" data-show="soldout soon">Join the Discord</a><a class="btn btn-line" href="#tiers" data-show="soldout soon">See the tiers</a></p>
   </div>
 </section>
 <section id="alpha" class="alpha">

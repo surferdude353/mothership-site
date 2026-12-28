@@ -26,16 +26,7 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { shut(); menu(false); } });
   }
 
-  /* ---- seats: the moon is the counter. Full when every seat is left, new when the wave is sold out */
-  function drawMoon(seats, left) {
-    var lit = $('.moon-lit');
-    if (!lit) return;
-    var k = seats > 0 ? Math.max(0, Math.min(1, left / seats)) : 0;
-    if (k <= 0) { lit.setAttribute('d', 'M0 0'); return; }
-    if (k >= 1) { lit.setAttribute('d', 'M0-50A50 50 0 0 1 0 50A50 50 0 0 1 0-50Z'); return; }
-    var rx = Math.abs(1 - 2 * k) * 50;
-    lit.setAttribute('d', 'M0-50A50 50 0 0 1 0 50A' + rx.toFixed(2) + ' 50 0 0 ' + (k > 0.5 ? 1 : 0) + ' 0-50Z');
-  }
+  /* ---- seats, live */
   function show(st) {
     body.setAttribute('data-state', st.state);
     body.setAttribute('data-van', st.vanguard_state);
@@ -49,12 +40,9 @@
     });
     var m = $('[data-meter]');
     if (m) { m.style.width = (st.seats ? Math.round(100 * st.left / st.seats) : 0) + '%'; m.parentNode.setAttribute('aria-label', st.left + ' of ' + st.seats + ' seats left'); }
-    drawMoon(st.seats, st.left);
     if (st.test && STORE && !$('.testmode')) { var tb = doc.createElement('p'); tb.className = 'testmode'; tb.textContent = 'Test mode. No real money moves and nothing here is for sale yet.'; body.insertBefore(tb, body.firstChild); }
   }
-  var lit = $('.moon-lit');
-  if (lit) {
-    drawMoon(+lit.getAttribute('data-seats'), +lit.getAttribute('data-left'));
+  if ($('.wave')) {
     var miss = 0;
     var poll = function () {
       if (doc.hidden || location.protocol === 'file:' || body.classList.contains('nostore')) return;
@@ -392,7 +380,6 @@
 
   var hero = $('.hero');
   if (hero) {
-    sky(hero, $('.hero-fog', hero), { stars: 190, reach: 0.78, aurora: true, auroraGain: 1 });
     rise(hero, $('.hero-shade', hero));
     /* the figure and the sky answer the pointer, and the figure never stands quite still */
     var skyImg = $('.hero-sky img', hero), figImg = $('.hero-figure img', hero), fx = 0, fy = 0;
@@ -651,7 +638,7 @@
   var head = main.querySelector('.page-head'); if (head) seam(head.nextElementSibling);
   seam(doc.querySelector('.foot'));
 })();
-/* GATE (2026-12-28). The storm behind "Wave 1 is not open yet": a ring of steel with lightning in it, drawn by the graphics card. It stops when it is off the screen;
+/* GATE (2026-12-28). The storm behind the boss at the top of the home page: a ring of steel with lightning in it, drawn by the graphics card. It stops when it is off the screen;
    with reduced motion it is one still picture; without WebGL the band keeps its painted glow. */
 (function () {
   'use strict';
@@ -684,7 +671,7 @@
     'for(int i=0;i<2;i++){float s=float(i)+4.;float an=floor(T*(1.3+s*.2))*2.4+s*1.9;vec2 d=vec2(cos(an),sin(an));float al=dot(p,d)/r0,ac=dot(p,vec2(-d.y,d.x))/r0;float k=(f4(vec2(al*4.+s,T*3.+s*7.))-.5)*.55;' +
     'float life=fract(T*(1.3+s*.2));b+=.005/(abs(ac+k)+.004)*smoothstep(0.,.1,al)*smoothstep(1.9,.9,al)*(1.-life)*step(.35,h(vec2(floor(T*(1.3+s*.2)),s)));}' +
     'col+=mix(teal,vec3(.85,1.,1.),clamp(b*.6,0.,1.))*b*.95;return col;}' +
-    'void main(){vec2 u=gl_FragCoord.xy;float m=N>.5?1.:0.;vec2 ctr=mix(vec2(R.x*.70,R.y*.54),vec2(R.x*.5,R.y*.56),m);float r0=mix(min(R.y*.40,R.x*.24),R.x*.36,m);vec2 p=(u-ctr)/R.y;r0/=R.y;' +
+    'void main(){vec2 u=gl_FragCoord.xy;float m=N>.5?1.:0.;vec2 ctr=mix(vec2(R.x*.72,R.y*.50),vec2(R.x*.5,R.y*.62),m);float r0=mix(min(R.y*.375,R.x*.25),R.x*.40,m);vec2 p=(u-ctr)/R.y;r0/=R.y;' +
     'float fy=-r0*1.12;vec3 col;if(p.y<fy){float d=fy-p.y;vec2 q=vec2(p.x+(n(vec2(p.x*9.,d*60.-T*1.5))-.5)*.05*(1.+d*8.),fy+d*1.7);col=sky(q,r0)*.42*exp(-d*3.5);col+=vec3(.12,.95,.76)*.03;}else col=sky(p,r0);' +
     /* sparks coming at you */
     'for(int i=0;i<14;i++){float s=float(i);float t=fract(T*(.13+.07*h(vec2(s,1.)))+h(vec2(s,2.)));float an=6.283*h(vec2(s,floor(T*(.13+.07*h(vec2(s,1.)))+h(vec2(s,2.)))));vec2 sp=vec2(cos(an),sin(an))*r0*(.15+t*t*3.2);float z=.0011*(.5+3.*t*t);col+=vec3(.45,1.,.86)*z*z*9./(dot(p-sp,p-sp)+z*z*.4)*sin(t*3.14);}' +
