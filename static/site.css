@@ -808,11 +808,31 @@ main>section#beta.beta,main>section#join.final{margin-top:0}
 /* 2026-12-28: a rail never lies over the heading below it. The rail has no height, so the space of a part that only had a margin fell through it */
 .seam+.filmed{margin-top:0;padding-top:clamp(5rem,7.5vw,7.5rem)}
 
-/* 2026-12-28, owner: "buttons should fly around when u hover them". The script (FLY in site.js) moves them; this is the lift and the sparks */
-.btn.flying{z-index:30;filter:brightness(1.13) drop-shadow(0 20px 16px rgba(0,0,0,.75)) drop-shadow(0 0 20px rgba(72,245,208,.55));transition:none;will-change:transform}
-.btn-gold.flying{filter:brightness(1.13) drop-shadow(0 20px 16px rgba(0,0,0,.75)) drop-shadow(0 0 20px rgba(232,184,92,.5))}
-.btn.landing{transition:transform .55s cubic-bezier(.3,1.5,.5,1),filter .4s}
-.fly-spark{position:fixed;z-index:60;left:0;top:0;width:7px;height:7px;margin:-3.5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#eafffa 0,#48f5d0 45%,rgba(72,245,208,0) 72%)}
-.fly-spark.au{background:radial-gradient(circle,#fffbe9 0,#e8b85c 45%,rgba(232,184,92,0) 72%)}
 .nav-acts .link{color:var(--text)}
 @media (min-width:1181px) and (max-width:1270px){.nav-acts .link{display:none}}
+/* GATE (2026-12-28, owner on the wave line: "this looks like shit.. make it look SICK AS FUCK"). The band is the gate itself: a storm in a steel ring (GATE in site.js draws it), Xyrath coming through it, and the wave in plate metal */
+main>section.wave{position:relative;isolation:isolate;overflow-x:clip;overflow-y:visible;background:#020506;min-height:clamp(480px,46vw,680px);display:flex;align-items:center}
+.gate{position:absolute;inset:0;width:100%;height:100%;z-index:-3;background:radial-gradient(circle at 70% 46%,rgba(72,245,208,.5) 0,rgba(110,70,220,.28) 16%,transparent 34%)}
+.gate-beast{clip-path:inset(-10% -10% -10% 4%);position:absolute;z-index:-2;right:max(-4vw,calc(50% - 860px));bottom:7%;width:min(60vw,980px);height:auto;filter:brightness(1.2) contrast(1.08) saturate(1.2) drop-shadow(0 0 2px rgba(150,255,235,.8)) drop-shadow(0 0 26px rgba(120,90,255,.55));animation:gate-breathe 6s ease-in-out infinite alternate;transform-origin:45% 100%}
+@keyframes gate-breathe{from{transform:none}to{transform:translateY(-7px) scale(1.012)}}
+.gate-floor{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 72%,rgba(2,5,6,.85) 96%),linear-gradient(90deg,#020506 4%,rgba(2,5,6,.86) 26%,rgba(2,5,6,.2) 52%,transparent 66%)}
+.wave .wave-in{width:100%;max-width:1560px;padding-block:clamp(2.6rem,5vw,4.5rem);align-items:center}
+.wave .wave-words{border:0;padding:0;max-width:640px}
+.wave-tag{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem;font:600 .95rem/1 var(--tech);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-hi);text-shadow:0 0 14px rgba(72,245,208,.7)}
+.wave .wave-line{font-size:clamp(2.4rem,1.6rem + 3vw,4.4rem);line-height:.95;text-transform:uppercase;margin-bottom:1rem;text-shadow:0 3px 14px #000}
+.wl-big{display:block;width:max-content;max-width:100%;font-weight:700;font-size:clamp(6.2rem,3rem + 12.4vw,14rem);line-height:.8;letter-spacing:-.015em;padding:.04em .06em .06em 0;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat 160% 0/260% 100%,linear-gradient(180deg,#fff 4%,#dff7f1 24%,#8fb3b2 47%,#2c4a4d 52%,#86aeab 60%,#e9fff9 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #0b1a1c) drop-shadow(0 7px 0 #071113) drop-shadow(0 0 30px rgba(72,245,208,.5));animation:gate-shine 5.5s ease-in-out infinite}
+@keyframes gate-shine{0%,55%{background-position:160% 0,0 0}80%,100%{background-position:-60% 0,0 0}}
+.wl-not{display:block;margin-top:.28em;color:#d9fff6;font-weight:600;font-size:clamp(1.9rem,1.2rem + 2.3vw,3.4rem);letter-spacing:.05em;text-shadow:0 0 6px rgba(72,245,208,.9),0 0 26px rgba(72,245,208,.75),0 0 60px rgba(72,245,208,.5);animation:gate-neon 7s linear infinite}
+@keyframes gate-neon{0%,41%,43.5%,46%,100%{opacity:1}42%{opacity:.35}45%{opacity:.6}}
+.wave .wave-sub{font-size:clamp(1rem,.95rem + .25vw,1.15rem);color:var(--text);max-width:34em;text-shadow:0 1px 8px #000}
+.wave-acts{margin:1.5rem 0 0}.wave-acts:empty{display:none}
+@media (max-width:900px){
+  main>section.wave{min-height:0;align-items:flex-end;padding-top:min(74vw,430px)!important}
+  .gate{height:min(108vw,640px)}
+  .gate-beast{right:-9vw;top:min(14vw,90px);bottom:auto;width:112vw;max-width:680px}
+  .gate-floor{background:linear-gradient(180deg,transparent min(44vw,250px),rgba(2,5,6,.72) min(78vw,450px),#020506 min(108vw,640px))}
+  .wave .wave-in{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){.gate-beast,.wl-big,.wl-not{animation:none}}

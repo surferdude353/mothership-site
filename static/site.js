@@ -651,51 +651,60 @@
   var head = main.querySelector('.page-head'); if (head) seam(head.nextElementSibling);
   seam(doc.querySelector('.foot'));
 })();
-
-
-/* ==========================================================================================================
-   FLY (2026-12-28, owner: "buttons should fly around when u hover them"). Under the pointer a button takes off: one quick swoop, then loose
-   figures of eight, banking into its turns with sparks behind it, until the pointer leaves and it drops back into place.
-   It is kept under the pointer the whole time, so a click always lands. Not with reduced motion, not on a touch screen.
-   ========================================================================================================== */
+/* GATE (2026-12-28). The storm behind "Wave 1 is not open yet": a ring of steel with lightning in it, drawn by the graphics card. It stops when it is off the screen;
+   with reduced motion it is one still picture; without WebGL the band keeps its painted glow. */
 (function () {
   'use strict';
-  var win = window, doc = document;
-  if (!win.matchMedia('(hover: hover) and (pointer: fine)').matches || win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var on = null, box, t0, px, py, ox, oy, rot, raf = 0, last = 0, spark = 0;
-  function clamp(v, a, b) { return a > b ? (a + b) / 2 : v < a ? a : v > b ? b : v; }
-  function puff(x, y, gold) {
-    var s = doc.createElement('i'); s.className = 'fly-spark' + (gold ? ' au' : ''); doc.body.appendChild(s);
-    var dx = (Math.random() - .5) * 46, dy = 14 + Math.random() * 34, k = .5 + Math.random() * .9;
-    s.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')', opacity: 1 }, { transform: 'translate(' + (x + dx) + 'px,' + (y + dy) + 'px) scale(0)', opacity: 0 }], { duration: 420 + Math.random() * 380, easing: 'ease-out' }).onfinish = function () { s.remove(); };
-  }
-  function land() {
-    if (!on) return; var b = on; on = null; win.cancelAnimationFrame(raf);
-    b.classList.remove('flying'); b.classList.add('landing'); b.style.transform = '';
-    win.setTimeout(function () { b.classList.remove('landing'); }, 560);
-  }
+  var c = document.querySelector('canvas.gate'); if (!c) return;
+  var g = c.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!g) return;
+  var fs = 'precision highp float;uniform vec2 R;uniform float T,N;' +
+    'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}' +
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float f4(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return v;}' +
+    'float bolt(vec2 d,float r,float s,float k){float w=(f4(d*2.6+vec2(s*9.+T*.5,T*1.7+s*5.))-.5)*k;return .0045/(abs(r+w)+.0035);}' +
+    'vec3 sky(vec2 p,float r0){float r=length(p),a=atan(p.y,p.x);vec2 e=p/max(r,1e-4);vec3 teal=vec3(.12,.95,.76),vio=vec3(.42,.2,1.),col=vec3(.004,.012,.014);' +
+    'float w=6.*exp(-r*2.2/r0);vec2 q=mat2(cos(w+T*.35),-sin(w+T*.35),sin(w+T*.35),cos(w+T*.35))*p/r0;' +
+    'float s=f4(q*2.3+vec2(T*.12,0.)),s2=f4(q*4.6-T*.2+s*2.);float in_=smoothstep(r0*1.0,r0*.86,r);' +
+    'vec3 storm=mix(vio*.55,teal,smoothstep(.3,.75,s2))*pow(s*1.35,2.2)*1.7;storm+=vec3(.75,1.,.95)*exp(-r*r/(r0*r0)*9.)*(.75+.25*sin(T*2.3))*.9;storm*=.65+.6*smoothstep(.2,1.,r/r0);' +
+    /* flashes inside */
+    'float fl=step(.93,h(vec2(floor(T*7.),3.)))*.9;storm*=1.+fl;' +
+    'col=mix(col,storm,in_);' +
+    /* glow and rays outside */
+    'float o=max(r-r0,0.);float out_=1.-in_;float ray=pow(n(e*6.+vec2(9.,T*.3))*n(e*14.+vec2(40.,-T*.22)),1.5)*2.6;' +
+    'col+=out_*(teal*.34*exp(-o*3.6/r0)+vio*.22*exp(-o*1.7/r0))+out_*teal*ray*exp(-o*2.1/r0)*.55;' +
+    'float smoke=f4(p*2.4+vec2(-T*.07,T*.03));col+=out_*mix(vio,teal,smoke)*smoke*smoke*.16*exp(-o*.8/r0);' +
+    /* the ring: plates, bolts, lit slots, light on its inner edge */
+    'float ring=smoothstep(.003,-.003,abs(r-r0*1.08)-r0*.105);float sg=a/6.28318*24.+T*.10;float pl=abs(fract(sg)-.5);float seam_=smoothstep(.47,.49,pl);' +
+    'float lit=.5+.5*dot(normalize(p+1e-4),normalize(vec2(-.5,.85)));float rr=(r-r0*1.08)/(r0*.105);float bev=1.-rr*rr*.75;' +
+    'vec3 steel=mix(vec3(.05,.07,.08),vec3(.33,.38,.40),lit*lit)*bev*(.72+.5*f4(vec2(sg*3.,rr*2.)));steel*=1.-.85*seam_;' +
+    'float slot=smoothstep(.10,.07,abs(rr+.05))*smoothstep(.30,.27,pl);float on=.35+.65*step(.45,n(vec2(floor(sg)*1.7,floor(T*1.2))));steel=mix(steel,mix(teal,vec3(.85,1.,.96),.3)*(1.1*on+.1),slot);' +
+    'steel+=teal*smoothstep(-.55,-1.,rr)*1.1;steel+=vec3(.9,.72,.36)*.55*smoothstep(.70,.76,rr)*smoothstep(.92,.86,rr);col=mix(col,steel,ring);' +
+    /* lightning on the ring and across it */
+    'float b=0.;for(int i=0;i<3;i++){float s=float(i);float g1=smoothstep(.45,.8,n(e*1.1+vec2(s*3.+T*.8,T*1.3+s*11.)));b+=bolt(e,(r-r0*(.95+.03*s))/r0,s,.34)*g1;}' +
+    'for(int i=0;i<2;i++){float s=float(i)+4.;float an=floor(T*(1.3+s*.2))*2.4+s*1.9;vec2 d=vec2(cos(an),sin(an));float al=dot(p,d)/r0,ac=dot(p,vec2(-d.y,d.x))/r0;float k=(f4(vec2(al*4.+s,T*3.+s*7.))-.5)*.55;' +
+    'float life=fract(T*(1.3+s*.2));b+=.005/(abs(ac+k)+.004)*smoothstep(0.,.1,al)*smoothstep(1.9,.9,al)*(1.-life)*step(.35,h(vec2(floor(T*(1.3+s*.2)),s)));}' +
+    'col+=mix(teal,vec3(.85,1.,1.),clamp(b*.6,0.,1.))*b*.95;return col;}' +
+    'void main(){vec2 u=gl_FragCoord.xy;float m=N>.5?1.:0.;vec2 ctr=mix(vec2(R.x*.70,R.y*.54),vec2(R.x*.5,R.y*.56),m);float r0=mix(min(R.y*.40,R.x*.24),R.x*.36,m);vec2 p=(u-ctr)/R.y;r0/=R.y;' +
+    'float fy=-r0*1.12;vec3 col;if(p.y<fy){float d=fy-p.y;vec2 q=vec2(p.x+(n(vec2(p.x*9.,d*60.-T*1.5))-.5)*.05*(1.+d*8.),fy+d*1.7);col=sky(q,r0)*.42*exp(-d*3.5);col+=vec3(.12,.95,.76)*.03;}else col=sky(p,r0);' +
+    /* sparks coming at you */
+    'for(int i=0;i<14;i++){float s=float(i);float t=fract(T*(.13+.07*h(vec2(s,1.)))+h(vec2(s,2.)));float an=6.283*h(vec2(s,floor(T*(.13+.07*h(vec2(s,1.)))+h(vec2(s,2.)))));vec2 sp=vec2(cos(an),sin(an))*r0*(.15+t*t*3.2);float z=.0011*(.5+3.*t*t);col+=vec3(.45,1.,.86)*z*z*9./(dot(p-sp,p-sp)+z*z*.4)*sin(t*3.14);}' +
+    'col=col/(1.+col*.35);col=pow(col,vec3(.86));col*=1.-.35*pow(abs(u.x/R.x-.5)*1.7,3.);gl_FragColor=vec4(col+(h(u)-.5)/255.,1.);}';
+  function sh(t, s) { var o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) { console.warn(g.getShaderInfoLog(o)); return null; } return o; }
+  var v = sh(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'), f = sh(g.FRAGMENT_SHADER, fs); if (!v || !f) { c.style.visibility = 'hidden'; return; }
+  var p = g.createProgram(); g.attachShader(p, v); g.attachShader(p, f); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { c.style.visibility = 'hidden'; return; } g.useProgram(p);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'a');
+  var at = g.getAttribLocation(p, 'a'); g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+  var uR = g.getUniformLocation(p, 'R'), uT = g.getUniformLocation(p, 'T'), uN = g.getUniformLocation(p, 'N'), q = Math.min(window.devicePixelRatio || 1, 1.25), seen = false, raf = 0, t0 = 0, slow = 0, last = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() { var w = Math.max(1, Math.round(c.clientWidth * q)), h = Math.max(1, Math.round(c.clientHeight * q)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; g.viewport(0, 0, w, h); } }
+  function draw(t) { size(); g.uniform2f(uR, c.width, c.height); g.uniform1f(uT, t); g.uniform1f(uN, c.clientWidth <= 900 ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); }
   function step(now) {
-    if (!on) return; raf = win.requestAnimationFrame(step);
-    if (!doc.contains(on)) { on = null; return; }
-    var t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
-    var ax = Math.min(56, box.w * .26), ay = Math.min(24, box.h * .42), up = Math.min(1, t / .25), go = Math.exp(-t * 1.6);
-    var wx = (Math.sin(t * 2.7) * ax + Math.sin(t * 7.5) * ax * go) * up, wy = (Math.sin(t * 5.4) * ay - 5 - 12 * go) * up;
-    var mx = 14, my = 9;      // the pointer stays at least this far inside
-    var tx = clamp(wx, px - box.x - box.w + mx, px - box.x - mx), ty = clamp(wy, py - box.y - box.h + my, py - box.y - my);
-    var f = 1 - Math.exp(-dt * 13), nx = ox + (tx - ox) * f, ny = oy + (ty - oy) * f, v = dt ? (nx - ox) / dt : 0;
-    rot += (clamp(v * .045, -7, 7) - rot) * (1 - Math.exp(-dt * 9)); ox = nx; oy = ny;
-    on.style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 + .06 * up).toFixed(3) + ')';
-    if (now - spark > 46) { spark = now; var side = v > 0 ? .08 : .92; puff(box.x + ox + box.w * (side + (Math.random() - .5) * .12), box.y + oy + box.h * (.75 + Math.random() * .25), on.classList.contains('btn-gold')); }
+    raf = 0; if (!seen || document.hidden) return; raf = requestAnimationFrame(step); if (!t0) t0 = now - 9000;
+    if (now - last < 15) return; if (last && now - last > 40 && now - last < 400) { if (++slow > 24 && q > .5) { q *= .75; slow = 0; } } else if (slow) slow--;      /* a slow machine gets fewer dots, not fewer pictures */
+    last = now; draw((now - t0) / 1000);
   }
-  doc.addEventListener('pointerover', function (e) {
-    var b = e.target.closest && e.target.closest('.btn'); if (!b || b === on || b.classList.contains('btn-off') || b.disabled || e.pointerType === 'touch') return;
-    land(); b.classList.remove('landing'); b.style.transform = '';
-    var r = b.getBoundingClientRect(); box = { x: r.left, y: r.top, w: r.width, h: r.height };
-    on = b; px = e.clientX; py = e.clientY; ox = oy = rot = 0; t0 = last = win.performance.now(); b.classList.add('flying'); raf = win.requestAnimationFrame(step);
-  });
-  doc.addEventListener('pointermove', function (e) {
-    if (!on) return; px = e.clientX; py = e.clientY;
-    if (px < box.x - 6 || px > box.x + box.w + 6 || py < box.y - 6 || py > box.y + box.h + 6) land();      // measured from where it stands, not from where it flies
-  }, { passive: true });
-  doc.addEventListener('pointerleave', land); win.addEventListener('scroll', land, { passive: true }); win.addEventListener('blur', land);
+  function go() { if (still) draw(9.3); else if (seen && !raf) { last = 0; raf = requestAnimationFrame(step); } }
+  c.addEventListener('webglcontextlost', function () { seen = false; c.style.visibility = 'hidden'; });
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) go(); }, { rootMargin: '120px' }).observe(c);
+  document.addEventListener('visibilitychange', go); if (still) window.addEventListener('resize', go);
 })();
