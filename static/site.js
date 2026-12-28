@@ -26,6 +26,20 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { shut(); menu(false); } });
   }
 
+  /* ---- 2026-12-28: the beta clock. It counts to one real moment. At zero it does not claim the doors are open: it says where the news is */
+  $$('[data-opens]').forEach(function (box) {
+    var at = Date.parse(box.getAttribute('data-opens')), clock = $('.opens-clock', box), tick;
+    if (!at || !clock) return;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var draw = function () {
+      var s = Math.ceil((at - Date.now()) / 1000);
+      if (s <= 0) { clearInterval(tick); clock.hidden = true; $('.opens-when', box).textContent = 'Beta day is here. Our Discord has the latest.'; return; }
+      $('[data-u=d]', clock).textContent = Math.floor(s / 86400); $('[data-u=h]', clock).textContent = two(Math.floor(s / 3600) % 24);
+      $('[data-u=m]', clock).textContent = two(Math.floor(s / 60) % 60); $('[data-u=s]', clock).textContent = two(s % 60); clock.hidden = false;
+    };
+    tick = setInterval(draw, 1000); draw();
+  });
+
   /* ---- seats, live */
   function show(st) {
     body.setAttribute('data-state', st.state);

@@ -823,3 +823,13 @@ main>section#beta.beta,main>section#join.final{margin-top:0}
   .hero-words{padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){.wl-big,.wl-not{animation:none}}
+
+/* 2026-12-28: the beta clock. One real date (Store/github_site.ini, BETA_OPENS), the same for everybody */
+.opens{margin:0 0 1.5rem}
+.opens-when{font:600 1.05rem var(--tech);letter-spacing:.06em;color:var(--gold-hi);margin:0 0 .7rem}
+.opens-clock{display:flex;gap:.6rem;margin:0}.opens-clock[hidden]{display:none}
+.opens-clock span{min-width:clamp(4rem,3.2rem + 2.4vw,5.6rem);padding:.55rem .5rem .5rem;text-align:center;background:rgba(6,17,20,.78);border:1px solid var(--line-hi);border-top:2px solid var(--teal)}
+.opens-clock b{display:block;font:700 clamp(1.9rem,1.4rem + 1.6vw,2.9rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--text)}
+.opens-clock i{display:block;font:500 .78rem var(--tech);letter-spacing:.06em;color:var(--text2);margin-top:.3rem}
+body[data-state=soon] .opens+.wave{display:none}
+@media (max-width:420px){.opens-clock{gap:.35rem}.opens-clock span{min-width:0;flex:1;padding:.5rem .2rem}}
