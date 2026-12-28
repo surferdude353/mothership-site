@@ -465,29 +465,28 @@
     });
   }
 
-  /* ---- the warp: stars stretch toward you for a third of a second, then the next page lands */
+  /* ---- the warp: a slow drift into the stars as the page dims, then the next page fades up out of the dark */
   var warpC = null, warping = false;
   function warp(go) {
     if (warping) return; warping = true;
     warpC = doc.createElement('canvas'); warpC.className = 'fx-warp'; warpC.setAttribute('aria-hidden', 'true'); doc.body.appendChild(warpC);
-    var w = warpC.width = Math.round(win.innerWidth * 0.75), h = warpC.height = Math.round(win.innerHeight * 0.75), g = warpC.getContext('2d'), cx = w / 2, cy = h / 2, st = [], t0 = win.performance.now(), DUR = 330;
-    for (var i = 0; i < 260; i++) st.push({ a: rnd(0, TAU), r: rnd(0.02, 0.5), sp: rnd(0.6, 1.6), c: Math.random() < 0.8 ? '123,255,228' : '255,255,255' });
+    var w = warpC.width = Math.round(win.innerWidth * 0.75), h = warpC.height = Math.round(win.innerHeight * 0.75), g = warpC.getContext('2d'), cx = w / 2, cy = h / 2, st = [], t0 = win.performance.now(), DUR = 760;
+    for (var i = 0; i < 150; i++) st.push({ a: rnd(0, TAU), r: rnd(0.04, 0.6), sp: rnd(0.5, 1.2), c: Math.random() < 0.7 ? '123,255,228' : '235,250,247' });
     warpC.offsetWidth; warpC.classList.add('go');
     var done = false, leave = function () { if (!done) { done = true; go(); } };
     var frame = function (t) {
-      var k = Math.min(1, (t - t0) / DUR), e = k * k, R = Math.max(w, h);
-      g.fillStyle = 'rgba(3,7,8,' + (0.18 + e * 0.5) + ')'; g.fillRect(0, 0, w, h);
+      var k = Math.min(1, (t - t0) / DUR), e = k * k * (3 - 2 * k), R = Math.max(w, h);
+      g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(3,7,8,' + (e * 0.96) + ')'; g.fillRect(0, 0, w, h);
       g.lineCap = 'round';
       for (var i = 0; i < st.length; i++) {
-        var s = st[i], r0 = s.r * R * (1 + e * 3 * s.sp), r1 = r0 * (1 + 0.08 + e * 1.6 * s.sp), ca = Math.cos(s.a), sa = Math.sin(s.a);
-        g.strokeStyle = 'rgba(' + s.c + ',' + (0.25 + e * 0.75) + ')'; g.lineWidth = 0.8 + e * 2.2;
+        var s = st[i], r0 = s.r * R * (1 + e * 0.45 * s.sp), r1 = r0 * (1 + 0.003 + e * 0.045 * s.sp), ca = Math.cos(s.a), sa = Math.sin(s.a);
+        g.strokeStyle = 'rgba(' + s.c + ',' + (Math.sin(k * Math.PI) * 0.7 * s.sp / 1.2) + ')'; g.lineWidth = 1.1 + e * 0.6;
         g.beginPath(); g.moveTo(cx + ca * r0, cy + sa * r0); g.lineTo(cx + ca * r1, cy + sa * r1); g.stroke();
       }
-      if (k > 0.7) { g.fillStyle = 'rgba(200,255,244,' + ((k - 0.7) / 0.3 * 0.55) + ')'; g.fillRect(0, 0, w, h); }
       if (k < 1) win.requestAnimationFrame(frame); else leave();
     };
     win.requestAnimationFrame(frame);
-    win.setTimeout(leave, DUR + 120);                         // the link is followed even if the tab stops drawing
+    win.setTimeout(leave, DUR + 160);                         // the link is followed even if the tab stops drawing
   }
   doc.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -502,5 +501,16 @@
     warp(function () { win.location.href = url.href; });
   });
   win.addEventListener('pageshow', function () { warping = false; if (warpC) { warpC.remove(); warpC = null; } });
-  try { if (win.sessionStorage.getItem('fx-arrive')) { win.sessionStorage.removeItem('fx-arrive'); root.classList.add('fx-arriving'); win.setTimeout(function () { root.classList.remove('fx-arriving'); }, 900); } } catch (x) {}
+  try { if (win.sessionStorage.getItem('fx-arrive')) { win.sessionStorage.removeItem('fx-arrive'); root.classList.add('fx-arriving'); win.setTimeout(function () { root.classList.remove('fx-arriving'); }, 1300); } } catch (x) {}
+})();
+
+/* 2026-12-28, owner: "render 5 bosses to rotate on reload to replace him". The home page's big figure is one of five bosses, the next one on every load. The hunter in the Founder armor is in the Founder tier now. */
+(function () {
+  var im = document.querySelector('.hero-figure img[data-rot]'); if (!im) { return; }
+  var list = im.getAttribute('data-rot').split(';'), last = NaN, i;
+  try { last = parseInt(window.localStorage.getItem('mship-hero'), 10); } catch (x) {}
+  i = isNaN(last) ? Math.floor(Math.random() * list.length) : (last + 1) % list.length;
+  try { window.localStorage.setItem('mship-hero', String(i)); } catch (x) {}
+  var bar = list[i].indexOf('|'), name = list[i].slice(0, bar), base = '/static/images/hero/' + name;
+  im.alt = list[i].slice(bar + 1); im.srcset = base + '-560.webp 560w, ' + base + '.webp 1600w'; im.src = base + '.webp';
 })();

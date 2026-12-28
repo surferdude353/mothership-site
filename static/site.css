@@ -575,10 +575,10 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 .fx .logo:hover .logo-mark{filter:drop-shadow(0 0 10px var(--teal));transform:rotate(180deg)}
 
 /* the warp between pages */
-.fx-warp{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(3,7,8,0),rgba(3,7,8,.0));opacity:0;transition:opacity .12s}
+.fx-warp{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(3,7,8,0),rgba(3,7,8,.0));opacity:0;transition:opacity .3s ease}
 .fx-warp.go{opacity:1;pointer-events:auto}
-.fx.fx-arriving main{animation:fx-land .7s cubic-bezier(.16,1,.3,1) both}
-@keyframes fx-land{from{opacity:0;filter:brightness(2.4) blur(6px)}to{opacity:1;filter:none}}
+.fx.fx-arriving main{animation:fx-land 1.1s ease-out both}
+@keyframes fx-land{from{opacity:0}to{opacity:1}}
 
 
 /* ---- each boss stands in front of the place it lives: its biome, its world or its arena */
