@@ -505,6 +505,7 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
   .js .reveal{opacity:1;transform:none}
 }
 
+
 /* ==========================================================================================================
    FX LAYER (2026-12-27). Everything below is decoration: stars, aurora, energy, light, entrances, the warp.
    The page reads and sells without it. All of it is switched off when the visitor asks for less motion.
@@ -633,7 +634,7 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 .fx-top i{width:9px;height:9px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
 @media (max-width:980px){.fx-top{position:static;margin:0 0 1.5rem}.foot{padding-bottom:clamp(8rem,34vw,12rem)}}
 @media (max-width:980px){.fx-light{display:none}.hero-figure::before{inset:14% 10% 0}}
-@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-top{display:none!important}}
+@media (prefers-reduced-motion:reduce){.fx-sky,.fx-rise,.fx-light,.fx-beam,.fx-warp,.fx-top,.fx-portal,.fx-gate{display:none!important}}
 
 /* the home boss: the whole boss, as big as the hero allows. Its box runs from under the menu to the ground, and the picture
    is cropped tight to the model, so a tall boss fills the height and a wide one fills the width. Nothing is cut off */
@@ -656,10 +657,35 @@ body.plain::before{content:"";position:fixed;inset:0;background:rgba(3,7,8,.9)}
 .sub{max-width:min(100%,112ch)}
 .tiers .fine{max-width:none}
 
-/* 2026-12-28, owner: "smaller text, wtf border thing". The closing headline is a third smaller and its line sits centred under it */
-.final h2{font-size:clamp(2.2rem,1.5rem + 2.9vw,3.9rem)}
-.fx main .final h2::after{left:50%;width:9rem;margin-left:-4.5rem;transform-origin:50% 50%;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 
 /* 2026-12-28: the boss film */
 .filmed{max-width:1240px;margin:clamp(3.5rem,7vw,6rem) auto 0;padding:0 var(--pad)}
 .bossfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:2rem auto;background:#030708;border:1px solid rgba(72,245,208,.28);box-shadow:0 0 70px rgba(72,245,208,.12)}
+
+/* 2026-12-28, owner: "this needs to be fancy and exciting". The last picture: shown whole and lit, the words in its empty sky, the gate alive (gate() in fx.js) */
+#join.final{min-height:min(100vh,62.5vw);max-height:1100px;align-items:flex-start;padding:clamp(6.5rem,21vh,14rem) var(--pad) 3rem;margin-top:clamp(2rem,5vw,4rem)}
+.final .bg{object-position:50% 50%}
+.final::after{background:linear-gradient(180deg,var(--void) 0,rgba(3,7,8,0) 16%,rgba(3,7,8,0) 86%,var(--void) 100%);z-index:1;pointer-events:none}
+.fx-portal,.fx-gate{position:absolute;pointer-events:none;mix-blend-mode:screen}
+.fx-gate{inset:0;width:100%;height:100%}
+.final-words{z-index:2;margin:0;max-width:40rem;text-align:left}
+.final h2{font-size:clamp(2.7rem,1.3rem + 4.6vw,5.8rem);line-height:.93;text-shadow:none}
+.final h2 span{display:block}
+.final h2 i{font-style:normal}.final h2 .w{display:inline-block;white-space:nowrap}
+.final .hero-acts{justify-content:flex-start;margin:1.7rem 0 0}
+.fx main .final h2.fx-h,.fx .final h2{background:none;-webkit-text-fill-color:currentColor;color:var(--text);filter:none;animation:none}
+.fx main .final h2.fx-h:not(.ruled)::after,.fx main .final h2.reveal:not(.ruled)::after{display:none}
+.fx .final h2 .w i{display:inline-block;opacity:0}
+.fx .final.lit h2 .w i{animation:fx-ignite 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*42ms)}
+.fx .final.lit.surge h2 .w i{animation:fx-ignite 1s cubic-bezier(.2,.8,.2,1) both,fx-surge 1.15s ease-out both;animation-delay:calc(var(--n)*42ms),calc((var(--all) - var(--n))*26ms + .12s)}
+@keyframes fx-ignite{0%{opacity:0;transform:translateY(.32em) scale(1.12);color:#fff;text-shadow:0 0 .1em #fff,0 0 .5em var(--teal)}35%{opacity:1;color:#eafffa;text-shadow:0 0 .12em #fff,0 0 .45em var(--teal),0 0 1.1em var(--teal)}100%{opacity:1;transform:none;color:var(--text);text-shadow:0 0 .5em rgba(72,245,208,.16)}}
+@keyframes fx-surge{0%{color:var(--text);text-shadow:0 0 .5em rgba(72,245,208,.16)}22%{color:#fff;text-shadow:0 0 .08em #fff,0 0 .35em var(--teal),0 0 1em var(--teal)}100%{color:var(--text);text-shadow:0 0 .5em rgba(72,245,208,.16)}}
+.final-say{display:inline-flex;align-items:center;gap:.7rem;margin:1.4rem 0 0;color:var(--gold-hi);font-weight:600}
+@media (max-width:700px){#join.final{min-height:44rem;max-height:none;padding-top:5rem}.final .bg{object-position:88% 50%}.final::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,7,8,.72) 0,rgba(3,7,8,.45) 38%,rgba(3,7,8,0) 56%);pointer-events:none}}
+
+/* 2026-12-28, owner: "2 lines text" */
+@media (min-width:1000px){.beta-panel h2{font-size:clamp(2.1rem,3.1vw,2.9rem);white-space:nowrap}}
+
+/* 2026-12-28, owner: "text 1 line". The line under each picture on the home page uses the width it has */
+.tile-words span{max-width:none}
+@media (min-width:1440px){.tile-2 .tile-words>span,.tile-3 .tile-words>span,.tile-4 .tile-words>span{font-size:.86rem;white-space:nowrap}.tile-4 .tile-words>span{font-size:.78rem}}

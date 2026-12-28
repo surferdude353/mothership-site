@@ -404,7 +404,127 @@
     kick();
   }
   $$('.page-head').forEach(function (ph) { sky(ph, $('.page-head-words', ph), { stars: 70, reach: 0.9, aurora: true, auroraGain: 0.55 }); });
-  var fin = $('.final'); if (fin) rise(fin, $('.final-words', fin));
+
+  /* ---- the last picture on the home page: the gate wakes up (2026-12-28, owner: "this needs to be fancy and exciting").
+     Everything is placed in the picture's own 1600 x 900 pixels and follows it however it is cropped. Every few seconds the gate surges:
+     it flares, a column of light goes up to the ship, lightning runs over the pillars, a ring rolls out over the ground and the headline lights up. */
+  function gate(fin) {
+    var bg = $('.bg', fin), words = $('.final-words', fin), h2 = $('h2', fin); if (!bg || !words) return;
+    var GX = 1310, GY = 540, GR = 66;
+    var gl = null, prog, U = {}, pc = doc.createElement('canvas'); pc.className = 'fx-portal'; pc.setAttribute('aria-hidden', 'true'); fin.insertBefore(pc, words);
+    try { gl = pc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (x) {}
+    if (gl) {
+      var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform float t,s;' +
+        'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+        'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+        'float fb(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*n(p);p=p*2.03+7.1;a*=.5;}return r;}' +
+        'void main(){vec2 q=v*2.6;float r=length(q),a=atan(q.y,q.x);float w=a+t*.9+2.4/(r+.35);vec2 d=vec2(cos(w),sin(w));' +
+        'float f=fb(d*(1.6+r*2.2)+vec2(t*.35,-t*.2)),f2=fb(d*3.4-vec2(t*.5,t*.1)+f*2.);' +
+        'float disc=smoothstep(1.02,.86,r),ring=exp(-pow((r-.86+f2*.16)/.11,2.));' +
+        'float arms=pow(f2,2.2)*2.3*disc*smoothstep(.12,.7,r);float core=exp(-r*r*9.)*(.25+s*1.6);' +
+        'float halo=exp(-max(r-.9,0.)*(3.4-s*1.6))*smoothstep(.8,1.,r)*(.16+s*.5)*(.7+.6*fb(vec2(a*2.,r*3.-t)));' +
+        'float e=(ring*(.75+s)+arms*(.6+s*.7)+core+halo);vec3 c=mix(vec3(.05,.72,.58),vec3(.78,1.,.95),clamp(e*.55+s*.2,0.,1.))*e;' +
+        'c*=smoothstep(2.6,1.7,r);gl_FragColor=vec4(c,0.);}'));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) gl = null;
+      else {
+        gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var at = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0); U.t = gl.getUniformLocation(prog, 't'); U.s = gl.getUniformLocation(prog, 's');
+      }
+    }
+    var L = layer(fin, 'fx-gate', small ? 1 : Math.min(DPR, 1.25), words), g = L.g, k = 1, ox = 0, oy = 0;
+    var X = function (x) { return ox + x * k; }, Y = function (y) { return oy + y * k; };
+    L.resize = function () {                                          // the same sum the browser does for object-fit: cover
+      var r = L.w / Math.max(1, L.c.clientWidth), cw = L.c.clientWidth, ch = L.c.clientHeight, kk = Math.max(cw / 1600, ch / 900);
+      var op = win.getComputedStyle(bg).objectPosition.split(' '), px = parseFloat(op[0]) / 100, py = parseFloat(op[1]) / 100;
+      var cx = (cw - 1600 * kk) * px, cy = (ch - 900 * kk) * py; k = kk * r; ox = cx * r; oy = cy * r;
+      var side = GR * kk * 5.2; pc.style.width = pc.style.height = side + 'px'; pc.style.left = (cx + GX * kk - side / 2) + 'px'; pc.style.top = (cy + GY * kk - side / 2) + 'px';
+      pc.width = pc.height = Math.min(560, Math.round(side * Math.min(DPR, 1.25))); if (gl) gl.viewport(0, 0, pc.width, pc.height);
+    };
+    L.resize();
+    var GLOW = blob([[0, 'rgba(210,255,246,1)'], [0.22, 'rgba(72,245,208,.55)'], [0.6, 'rgba(30,160,140,.14)'], [1, 'rgba(10,80,80,0)']]);
+    var GOLD = blob([[0, 'rgba(255,246,220,1)'], [0.3, 'rgba(240,190,96,.5)'], [1, 'rgba(232,170,80,0)']]);
+    var WHITE = blob([[0, 'rgba(255,255,255,1)'], [0.3, 'rgba(230,250,255,.5)'], [1, 'rgba(180,230,255,0)']]);
+    var spot = function (im, x, y, r, a) { if (a <= 0) return; g.globalAlpha = Math.min(1, a); g.drawImage(im, X(x) - r * k, Y(y) - r * k, r * 2 * k, r * 2 * k); };
+    /* the glowing rivers, traced off the picture */
+    var RIV = [[[1300, 606], [1262, 626], [1215, 640], [1180, 662], [1146, 684], [1142, 724], [1168, 742], [1196, 760], [1150, 774], [1088, 782], [1070, 798], [1092, 808], [1036, 832], [1008, 836]],
+      [[1252, 628], [1160, 640], [1060, 672], [980, 694], [900, 706], [850, 694], [790, 684], [716, 680]]].map(function (p) {
+      var len = [0]; for (var i = 1; i < p.length; i++) len.push(len[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+      return { p: p, len: len, all: len[len.length - 1] };
+    });
+    var along = function (R, d) { var i = 1; while (i < R.len.length - 1 && R.len[i] < d) i++; var u = (d - R.len[i - 1]) / (R.len[i] - R.len[i - 1]); return [R.p[i - 1][0] + (R.p[i][0] - R.p[i - 1][0]) * u, R.p[i - 1][1] + (R.p[i][1] - R.p[i - 1][1]) * u]; };
+    var beads = [], mot = [], i; for (i = 0; i < (small ? 26 : 54); i++) beads.push({ R: RIV[i % 3 === 2 ? 1 : 0], d: Math.random(), v: rnd(0.03, 0.07), r: rnd(3, 8) });
+    var newMote = function () { var a = rnd(0, TAU); return { a: a, r: rnd(150, 520), v: rnd(26, 60), w: rnd(0.15, 0.5), s: rnd(1.4, 3.6), l: 0 }; };
+    for (i = 0; i < (small ? 34 : 80); i++) { mot.push(newMote()); mot[i].r *= Math.random(); }
+    var LAMPS = [[1100, 300], [1112, 302], [1170, 321], [1306, 330], [1320, 332], [1412, 361], [1428, 363]], PIL = [[1217, 446], [1396, 454], [1305, 436], [1236, 500], [1386, 505], [1202, 520], [1420, 540]];
+    var bolts = [], falls = [], next = 1.1, s0 = -99, fallIn = 1;
+    var bolt = function (a, b, amp) {
+      var p = [a, b], n = 5; while (n--) { var q = [p[0]]; for (var i = 1; i < p.length; i++) { var A = p[i - 1], B = p[i]; q.push([(A[0] + B[0]) / 2 + rnd(-amp, amp), (A[1] + B[1]) / 2 + rnd(-amp, amp)], B); } p = q; amp *= 0.52; }
+      bolts.push({ p: p, l: 0, m: rnd(0.12, 0.3) });
+    };
+    L.draw = function (t, dt) {
+      var T = t / 1000, w = L.w, h = L.h, i, age;
+      if (T - s0 > 0 && next <= 0) { s0 = T; next = rnd(6.5, 9); fin.classList.remove('surge'); void fin.offsetWidth; fin.classList.add('surge'); }
+      next -= dt; age = T - s0;
+      var s = age < 0.18 ? age / 0.18 : Math.exp(-(age - 0.18) * 1.05); if (s < 0.004) s = 0;
+      if (gl) { gl.uniform1f(U.t, T % 600); gl.uniform1f(U.s, s); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+      var br = 0.5 + 0.5 * Math.sin(T * 1.7);
+      spot(GLOW, GX, GY, 330 + 240 * s, 0.13 + 0.05 * br + 0.5 * s); spot(GLOW, GX, 640, 260, 0.08 + 0.3 * s);
+      if (s > 0.01) {                                                  // the column of light up to the ship
+        var bw = (16 + 26 * s) * k, x0 = X(GX), y0 = Y(GY - 40), y1 = Y(338), gr = g.createLinearGradient(x0 - bw * 2, 0, x0 + bw * 2, 0), f = s * (0.8 + 0.2 * Math.sin(T * 47));
+        gr.addColorStop(0, 'rgba(72,245,208,0)'); gr.addColorStop(0.38, 'rgba(72,245,208,' + 0.32 * f + ')'); gr.addColorStop(0.5, 'rgba(235,255,250,' + 0.95 * f + ')'); gr.addColorStop(0.62, 'rgba(72,245,208,' + 0.32 * f + ')'); gr.addColorStop(1, 'rgba(72,245,208,0)');
+        g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(x0 - bw * 2, y1, bw * 4, y0 - y1); spot(GLOW, GX, 344, 210, 0.75 * f); spot(WHITE, GX, 344, 60, 0.8 * f);
+        for (i = 0; i < 2; i++) {                                      // the ring over the ground
+          var ra = (age - i * 0.28) * 520; if (ra <= 0 || ra > 1300) continue;
+          var rf = Math.pow(1 - ra / 1300, 2.2) * (i ? 0.4 : 1); g.strokeStyle = '#48f5d0';
+          for (var q2 = 0; q2 < 4; q2++) { g.globalAlpha = rf * [0.05, 0.07, 0.1, 0.22][q2]; g.lineWidth = [64, 34, 14, 2][q2] * k * (0.5 + ra / 900); g.beginPath(); g.ellipse(X(GX), Y(622), ra * k, ra * 0.15 * k, 0, 0, TAU); g.stroke(); }
+        }
+        if (s > 0.25 && Math.random() < dt * 26) { var A = PIL[Math.floor(rnd(0, PIL.length))], B = PIL[Math.floor(rnd(0, PIL.length))]; if (A !== B) bolt(A, B, 26); }
+        if (s > 0.6 && Math.random() < dt * 9) bolt([GX + rnd(-30, 30), GY - 90], [GX + rnd(-190, 190), 352], 50);
+      } else if (Math.random() < dt * 0.9) bolt(PIL[Math.floor(rnd(0, 3))], PIL[3 + Math.floor(rnd(0, 4))], 16);
+      g.lineCap = g.lineJoin = 'round';
+      for (i = bolts.length - 1; i >= 0; i--) {
+        var b = bolts[i]; b.l += dt; if (b.l > b.m) { bolts.splice(i, 1); continue; }
+        var ba = (1 - b.l / b.m) * (Math.random() < 0.25 ? 0.4 : 1);
+        g.beginPath(); b.p.forEach(function (p, j) { if (j) g.lineTo(X(p[0]), Y(p[1])); else g.moveTo(X(p[0]), Y(p[1])); });
+        g.globalAlpha = ba * 0.3; g.strokeStyle = '#48f5d0'; g.lineWidth = 7 * k; g.stroke(); g.globalAlpha = ba; g.strokeStyle = '#effffb'; g.lineWidth = 1.5 * k; g.stroke();
+      }
+      for (i = 0; i < beads.length; i++) {                             // light running down the rivers, faster and brighter after a surge
+        var d = beads[i]; d.d += d.v * dt * (1 + s * 6); if (d.d > 1) d.d = 0; var P = along(d.R, d.d * d.R.all); spot(GLOW, P[0], P[1], d.r * (1 + s), (0.75 + s) * Math.min(1, d.d * 12) * Math.min(1, (1 - d.d) * 5));
+      }
+      for (i = 0; i < mot.length; i++) {                               // motes drawn into the gate
+        var m = mot[i]; m.l += dt; m.r -= m.v * dt * (1 + 90 / Math.max(m.r, 40)) * (1 + s * 2); m.a += m.w * dt * (1 + 160 / Math.max(m.r, 40)); if (m.r < 22) { mot[i] = newMote(); continue; }
+        spot(i % 9 ? GLOW : GOLD, GX + Math.cos(m.a) * m.r, GY + Math.sin(m.a) * m.r * 0.62, m.s * 2.2, Math.min(1, m.l) * 0.9);
+      }
+      for (i = 0; i < LAMPS.length; i++) spot(WHITE, LAMPS[i][0], LAMPS[i][1], 15, 0.35 + 0.35 * Math.sin(T * 2.2 + i * 1.7) + s * 0.6);
+      spot(GOLD, 1512, 312, 58, 0.24 + 0.1 * Math.sin(T * 3.1) + s * 0.4);
+      fallIn -= dt; if (fallIn <= 0) { fallIn = rnd(1.4, 4); falls.push({ x: rnd(60, 1150), y: rnd(-20, 190), v: rnd(620, 1000), l: 0, m: rnd(0.5, 0.9) }); }
+      for (i = falls.length - 1; i >= 0; i--) {
+        var q = falls[i]; q.l += dt; if (q.l > q.m) { falls.splice(i, 1); continue; }
+        var qa = Math.sin(q.l / q.m * 3.14), qx = q.x - q.v * q.l, qy = q.y + q.v * 0.36 * q.l, lg = g.createLinearGradient(X(qx), Y(qy), X(qx + 150), Y(qy - 54));
+        lg.addColorStop(0, 'rgba(255,255,255,' + qa + ')'); lg.addColorStop(1, 'rgba(72,245,208,0)'); g.globalAlpha = 1; g.strokeStyle = lg; g.lineWidth = 1.7 * k; g.beginPath(); g.moveTo(X(qx), Y(qy)); g.lineTo(X(qx + 150), Y(qy - 54)); g.stroke();
+      }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    };
+    if (h2) {                                                          // every letter can be lit on its own; a screen reader still gets one sentence
+      h2.setAttribute('aria-label', h2.textContent.replace(/\s+/g, ' ').trim()); var n = 0;
+      $$('span', h2).forEach(function (line) {
+        var txt = line.textContent; line.textContent = ''; line.setAttribute('aria-hidden', 'true');
+        txt.split(' ').forEach(function (word, wi) {
+          if (wi) line.appendChild(doc.createTextNode(' ')); var wd = doc.createElement('i'); wd.className = 'w';
+          word.split('').forEach(function (ch) { var c = doc.createElement('i'); c.textContent = ch; c.style.setProperty('--n', n++); wd.appendChild(c); }); line.appendChild(wd);
+        });
+      });
+      h2.style.setProperty('--all', n);
+      new win.IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fin.classList.add('lit'); o.disconnect(); } }, { threshold: 0.5 }).observe(h2);
+    }
+    kick();
+  }
+  var fin = $('.final'); if (fin) gate(fin);
 
   /* ---- a light under the pointer, and a beam along the top that follows the scroll */
   if (fine) {
@@ -415,7 +535,7 @@
     var follow = function () { if (!lit) return; lx += (tx - lx) * 0.16; ly += (ty - ly) * 0.16; light.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0)'; win.requestAnimationFrame(follow); };
   }
   var beam = doc.createElement('div'); beam.className = 'fx-beam'; beam.setAttribute('aria-hidden', 'true'); doc.body.appendChild(beam);
-  var bgs = $$('.beta .bg, .final .bg, .cta .bg'), ticking = false;
+  var bgs = $$('.beta .bg, .cta .bg'), ticking = false;
   var onScroll = function () {
     if (ticking) return; ticking = true;
     win.requestAnimationFrame(function () {
