@@ -799,3 +799,12 @@ main>section#beta.beta,main>section#join.final{margin-top:0}
 @media (max-width:980px){.class-tabs,.boss-pick{padding:var(--bw) var(--bw) .4rem}.map{background:none;border-radius:0}.forge-wall{height:100lvh}body:not(.plain)::before{background-size:860px auto}}
 @media (max-width:520px){.hero-acts .btn{width:100%}.tier-row,.shots{gap:.7rem}}
 @media (prefers-reduced-motion:reduce){.seam::after{opacity:.7}}
+/* the alpha steps on the home page (2026-12-28) */
+.alpha .sub{margin-bottom:clamp(1.8rem,4vw,2.8rem)}
+.alpha-steps{list-style:none;counter-reset:a;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.6rem)}
+.alpha-steps li{counter-increment:a;border-top:1px solid var(--line-hi);padding-top:1.1rem}
+.alpha-steps li::before{content:counter(a);display:block;color:var(--gold);font-size:2.2rem;line-height:1;margin-bottom:.6rem}
+.alpha-steps b{display:block;color:var(--text);font-size:1.2rem;margin-bottom:.3rem}
+.alpha-steps span{color:var(--text2)}
+.alpha .hero-acts{justify-content:center;margin-top:clamp(1.8rem,4vw,2.8rem)}
+@media (max-width:800px){.alpha-steps{grid-template-columns:1fr}}
