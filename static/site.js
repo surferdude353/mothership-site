@@ -421,7 +421,8 @@
       beam.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, win.scrollY / max) : 0).toFixed(4) + ')';
       if (!small) bgs.forEach(function (im) {                 // pictures behind a section slide a little slower than the page
         var r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
-        im.style.transform = 'translate3d(0,' + (((r.top + r.height / 2) - vh / 2) * -0.08).toFixed(1) + 'px,0) scale(1.14)';
+        var lim = r.height * 0.06, sh = Math.max(-lim, Math.min(lim, ((r.top + r.height / 2) - vh / 2) * -0.08));   // never slide further than the extra picture the scale gives
+        im.style.transform = 'translate3d(0,' + sh.toFixed(1) + 'px,0) scale(1.14)';
       });
     });
   };
