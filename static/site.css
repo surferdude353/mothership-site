@@ -878,3 +878,5 @@ body.acct::before{display:none}
 /* 2026-12-29, owner: no portal behind the hero boss; each boss brings its own backdrop (site.js sets --hero-bg) */
 .gate{background:#020506 var(--hero-bg,none) 70% 50%/cover no-repeat}
 @media (max-width:900px){.gate{background:#020506 var(--hero-bg-m,none) 70% 30%/cover no-repeat}}
+/* 2026-12-29 phone check: the beta date line was wrapping to two lines under 520px */
+@media (max-width:520px){.hero .opens-when{font-size:min(3.7vw,1rem);letter-spacing:0;white-space:nowrap}}
