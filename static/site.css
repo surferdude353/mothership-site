@@ -846,3 +846,37 @@ body[data-state=soon] .opens+.wave{display:none}
 @media (max-width:420px){.opens-clock{gap:.35rem}.opens-clock span{min-width:0;flex:1;padding:.5rem .2rem}}
 /* 2026-12-28: twenty-five names are longer than one boss: the boss stays in view beside the list */
 @media (min-width:901px){.js .boss{align-self:start;position:sticky;top:5.5rem}}
+
+/* ---- gear, all seven tiers (2026-12-28) */
+.t-common{--tc:#c3ced0}.t-uncommon{--tc:#63d47f}.t-rare{--tc:#5aa6f5}.t-epic{--tc:#b57bf5}.t-legendary{--tc:#f0bf60}.t-mythic{--tc:#f56a6a}.t-anomaly{--tc:#eafcff}.t-extra{--tc:var(--teal)}
+.t-ladder{list-style:none;margin:2.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.t-ladder a{display:block;padding:.9rem .8rem .8rem;border-top:4px solid var(--tc);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 16%,transparent),transparent);color:var(--text);text-decoration:none;transition:background .2s}
+.t-ladder a:hover,.t-ladder a:focus-visible{background:color-mix(in srgb,var(--tc) 26%,transparent)}
+.t-ladder b{display:block;font:700 1.35rem/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--tc)}
+.t-ladder span{font:600 1rem var(--tech);color:var(--text2)}
+.t-note{margin-bottom:0}
+main .t-band{max-width:none;margin:0;padding:clamp(2.6rem,5vw,4.4rem) 0;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:1.6rem clamp(1.6rem,4vw,3.6rem);align-items:start;scroll-margin-top:70px}
+.t-band+.t-band{border-top:1px solid var(--line-hi)}
+.t-side{position:sticky;top:96px}
+.equipment .t-side h2{margin:0 0 .7rem;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.95;color:var(--tc);text-align:left}
+.fx main .t-side h2::after{content:none}
+.equipment .t-side p{color:var(--text);margin:0 0 1.2rem}
+.equipment .t-side dl{display:block;margin:0;border-top:2px solid var(--tc)}
+.t-side dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.equipment .t-side dt{color:var(--text2);font:500 .95rem var(--body,inherit);letter-spacing:0;text-transform:none}.equipment .t-side dd{margin:0;font:600 1rem var(--tech);white-space:nowrap}
+.t-drops{width:100%;margin-top:1.4rem;border-collapse:collapse;font-size:.92rem}
+.t-drops caption{text-align:left;font:700 1.15rem var(--display);text-transform:uppercase;letter-spacing:.03em;padding-bottom:.3rem}
+.t-drops th,.t-drops td{padding:.4rem .5rem .4rem 0;border-top:1px solid var(--line);text-align:left;font-weight:500;vertical-align:top}
+.t-drops td{color:var(--text2)}.t-drops td:last-child{text-align:right;padding-right:0;color:var(--text);font:600 .95rem var(--tech);white-space:nowrap}
+.t-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.6rem 1.1rem}
+.it img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:3px solid var(--tc);background:#0a141c;transition:filter .25s}
+.it:hover img{filter:brightness(1.18)}
+.it div{padding-top:.7rem}
+.equipment .it h4{margin:.1rem 0 .3rem;font-size:1.5rem;line-height:1.05;color:var(--tc)}
+.it p{margin:0;font-size:.95rem;line-height:1.45}
+.it .it-kind{color:var(--text2);font-size:.88rem}
+.it .it-from{margin-top:.45rem;color:var(--text2);font-size:.88rem}
+.it-soon{display:inline-block;margin-left:.35rem;padding:.05rem .45rem;border:1px solid var(--line-hi);color:var(--text);font-size:.78rem}
+@media (max-width:900px){main .t-band{grid-template-columns:1fr}.t-side{position:static}.t-ladder{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.t-ladder{grid-template-columns:repeat(2,1fr)}.t-ladder a{display:flex;justify-content:space-between;align-items:baseline}.t-items{grid-template-columns:1fr;gap:1.2rem}.it{display:grid;grid-template-columns:112px 1fr;gap:.9rem}.it div{padding-top:0}.it h4{font-size:1.3rem}}
+.fx main .t-side h2.reveal,.fx main .t-side h2,.equipment .t-side h2{color:var(--tc);-webkit-text-fill-color:var(--tc);background:none}
