@@ -873,3 +873,5 @@ body.acct::before{display:none}
 .acct .sheet h1,.acct .sheet h2,.acct-box summary b,.acct-facts dd{color:var(--text)}
 .acct .sheet p{color:var(--text2)}.acct-top span,.acct-box summary span,.acct-facts dt,.acct .stack small{color:var(--text2)}
 .acct-orders li{color:var(--text)}.acct-orders .inline{display:block;margin:.6rem 0 0}
+
+.legal-body{max-width:46rem;margin-top:2.2rem}.legal-body h3{margin:2.2rem 0 .7rem}.legal-body p{margin:0 0 .9rem;line-height:1.65}.legal-body p.fine{margin-top:2.4rem}
