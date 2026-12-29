@@ -883,3 +883,6 @@ body.acct::before{display:none}
 /* 2026-12-29, owner: "all the bosses need be centered and same ratio.. the hero stays same size". Every hero boss is on the same 1600x1500 canvas (fig-*.webp); one box for all of them, no per-boss sizes. */
 @media (min-width:901px){.hero .hero-figure:has(img[data-rot]),.hero .hero-figure{left:42%;right:2%;top:5.6rem;bottom:6%;width:auto;height:auto;max-width:none;aspect-ratio:auto}.hero .hero-figure img{object-fit:contain;object-position:50% 100%}}
 @media (max-width:900px){.hero .hero-figure:has(img[data-rot]),.hero .hero-figure{right:50%;left:auto;bottom:auto;top:80px;height:min(78vw,470px);width:92vw}.hero .hero-figure img{object-fit:contain;object-position:50% 100%}}
+
+/* 2026-12-29 20:20, owner's yes on all eight: wide screens show the boss photographed with his arena props (scene-<boss>.webp) as the backdrop, and the separate figure is not drawn. Phones keep the plain backdrop and the figure above the words. */
+@media (min-width:901px){.gate{background-image:var(--hero-scene,var(--hero-bg,none))}.hero .hero-figure{visibility:hidden}}
