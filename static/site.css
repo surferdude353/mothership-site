@@ -885,4 +885,11 @@ body.acct::before{display:none}
 @media (max-width:900px){.hero .hero-figure:has(img[data-rot]),.hero .hero-figure{right:50%;left:auto;bottom:auto;top:80px;height:min(78vw,470px);width:92vw}.hero .hero-figure img{object-fit:contain;object-position:50% 100%}}
 
 /* 2026-12-29 20:20, owner's yes on all eight: wide screens show the boss photographed with his arena props (scene-<boss>.webp) as the backdrop, and the separate figure is not drawn. Phones keep the plain backdrop and the figure above the words. */
-@media (min-width:901px){.gate{background-image:var(--hero-scene,var(--hero-bg,none))}.hero .hero-figure{visibility:hidden}}
+@media (min-width:901px){.hero .hero-figure{visibility:hidden}
+/* 16:40, owner: "the hero is always the same height like 800px tall and then the picture sized based on that". The hero is 800px tall (less on a narrow window so the boss does not run under the words); the picture is fitted to that HEIGHT and kept at the right, never cropped; its left edge fades into the page colour on very wide screens. */
+.hero{--hh:min(800px,58vw);height:var(--hh);min-height:var(--hh)}
+.gate{background-color:#020506;background-image:linear-gradient(90deg,#020506 0,#020506 calc(100% - (var(--hh) * 1.7778)),rgba(2,5,6,0) calc(100% - (var(--hh) * 1.3))),var(--hero-scene,var(--hero-bg,none));background-size:auto,auto 100%;background-position:0 0,right center;background-repeat:no-repeat}}
+
+/* 16:41, owner: "header bigger, text smaller" and "move header above the beta opens txt". */
+.hero h1{font-size:clamp(2.2rem,1.2rem + 2.9vw,4.2rem);line-height:.96;margin:.9rem 0 1.1rem;max-width:13em}
+.hero .lede,.hero .wave-sub{font-size:.95rem;line-height:1.5;max-width:31em}
