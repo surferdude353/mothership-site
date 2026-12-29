@@ -875,3 +875,6 @@ body.acct::before{display:none}
 .acct-orders li{color:var(--text)}.acct-orders .inline{display:block;margin:.6rem 0 0}
 
 .legal-body{max-width:46rem;margin-top:2.2rem}.legal-body h3{margin:2.2rem 0 .7rem}.legal-body p{margin:0 0 .9rem;line-height:1.65}.legal-body p.fine{margin-top:2.4rem}
+/* 2026-12-29, owner: no portal behind the hero boss; each boss brings its own backdrop (site.js sets --hero-bg) */
+.gate{background:#020506 var(--hero-bg,none) 70% 50%/cover no-repeat}
+@media (max-width:900px){.gate{background:#020506 var(--hero-bg-m,none) 70% 30%/cover no-repeat}}
