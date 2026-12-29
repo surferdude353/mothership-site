@@ -880,3 +880,6 @@ body.acct::before{display:none}
 @media (max-width:900px){.gate{background:#020506 var(--hero-bg-m,none) 70% 30%/cover no-repeat}}
 /* 2026-12-29 phone check: the beta date line was wrapping to two lines under 520px */
 @media (max-width:520px){.hero .opens-when{font-size:min(3.7vw,1rem);letter-spacing:0;white-space:nowrap}}
+/* 2026-12-29, owner: "all the bosses need be centered and same ratio.. the hero stays same size". Every hero boss is on the same 1600x1500 canvas (fig-*.webp); one box for all of them, no per-boss sizes. */
+@media (min-width:901px){.hero .hero-figure:has(img[data-rot]),.hero .hero-figure{left:42%;right:2%;top:5.6rem;bottom:6%;width:auto;height:auto;max-width:none;aspect-ratio:auto}.hero .hero-figure img{object-fit:contain;object-position:50% 100%}}
+@media (max-width:900px){.hero .hero-figure:has(img[data-rot]),.hero .hero-figure{right:50%;left:auto;bottom:auto;top:80px;height:min(78vw,470px);width:92vw}.hero .hero-figure img{object-fit:contain;object-position:50% 100%}}

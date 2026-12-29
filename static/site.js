@@ -256,6 +256,6 @@
   var bar = list[i].indexOf('|'), name = list[i].slice(0, bar), base = '/static/images/hero/' + name;
   im.alt = list[i].slice(bar + 1); im.srcset = base + '-560.webp 560w, ' + base + '.webp 1600w'; im.src = base + '.webp';
   /* 2026-12-29, owner: "not a huge fan of portal on homepage hero.. we need a custom background based on each boss that appears on refresh". The backdrop follows the boss of this visit. */
-  var g = document.querySelector('.hero .gate'), key = name.replace('boss-', '').replace(/-open$/, '').replace(/\d+$/, '');
+  var g = document.querySelector('.hero .gate'), key = name.replace(/^(boss|fig)-/, '').replace(/-open$/, '').replace(/\d+$/, '');
   if (g) { g.style.setProperty('--hero-bg', 'url(/static/images/hero/bg-' + key + '.webp)'); g.style.setProperty('--hero-bg-m', 'url(/static/images/hero/bg-' + key + '-900.webp)'); }
 })();
