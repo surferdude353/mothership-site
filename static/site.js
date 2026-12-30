@@ -1,3 +1,5 @@
+/* 2026-12-30: somebody on http:// sees "Not open yet" for ever, because the store answers only the https:// site. Send him there. Only on the real domain, never on a file or a test address. */
+if (location.protocol === 'http:' && /(^|\.)mothershipmmo\.com$/.test(location.hostname)) { location.replace('https://' + location.host + location.pathname + location.search + location.hash); }
 /* Mothership site. The page reads and sells without this file; it adds the live seat count and the selectors. */
 (function () {
   'use strict';
