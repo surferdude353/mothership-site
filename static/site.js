@@ -62,7 +62,7 @@
       if (doc.hidden || location.protocol === 'file:' || body.classList.contains('nostore')) return;
       fetch(STORE + '/api/wave', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (st) { miss = 0; show(st); })
-        .catch(function () { if (++miss >= 3 && /^(open|limited|busy)$/.test(body.getAttribute('data-state') || '')) body.setAttribute('data-state', 'paused'); });   // the store cannot be reached while a wave is on sale: say so, do not show stale seats. Before a wave opens there is nothing stale to hide (2026-12-29: a store restart showed 'Checkout is paused' to visitors who could not buy anyway)
+        .catch(function () { if (++miss >= 3 && /^(open|limited|busy|queue)$/.test(body.getAttribute('data-state') || '')) body.setAttribute('data-state', 'paused'); });   // the store cannot be reached while a wave is on sale: say so, do not show stale seats. Before a wave opens there is nothing stale to hide (2026-12-29: a store restart showed 'Checkout is paused' to visitors who could not buy anyway)
     };
     setInterval(poll, 20000);
     doc.addEventListener('visibilitychange', poll);
