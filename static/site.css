@@ -915,3 +915,10 @@ body.acct::before{display:none}
 .g-table th,.g-table td{padding:.7rem 1rem .7rem 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}.g-table thead th{border-top:0;color:var(--text2);font:600 .82rem var(--tech)}.g-table tbody th{color:var(--tc);font:700 1.15rem var(--display);text-transform:uppercase;letter-spacing:.03em}
 @media (max-width:1000px){.g-bar{grid-template-columns:1fr 1fr}.g-find{grid-column:1/-1}.g-count{grid-column:1/2}.g-store{flex-direction:column;align-items:flex-start}}
 @media (max-width:520px){.g-bar{padding:1rem .8rem;gap:.7rem}.g-store{padding:1.1rem 1rem}}
+/* story page: the three of Crew 212 (2026-12-30) */
+.crew{padding:clamp(1rem,3vw,2.5rem) 0}.crew>h3{margin:0 0 1.4rem}
+.crew-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.crew-cards li{border:1px solid var(--line-hi);border-radius:6px;overflow:hidden;background:#0a1216}
+.crew-cards img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.crew-cards div{padding:1.1rem 1.2rem 1.4rem}.crew-cards .label{margin:0 0 .2rem}.crew-cards h4{margin:0 0 .5rem;font-size:1.9rem;line-height:1.05;color:var(--text)}.crew-cards div p:last-child{margin:0;color:var(--text2)}
+@media (max-width:700px){.crew-cards{grid-template-columns:1fr}}
