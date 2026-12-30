@@ -893,6 +893,15 @@ body.acct::before{display:none}
 /* 16:41, owner: "header bigger, text smaller" and "move header above the beta opens txt". */
 .hero h1{font-size:clamp(2.2rem,1.2rem + 2.9vw,4.2rem);line-height:.96;margin:.9rem 0 1.1rem;max-width:13em}
 .hero .lede,.hero .wave-sub{font-size:.95rem;line-height:1.5;max-width:31em}
+/* 2026-12-30 18:50, his picture of the home page the first evening a wave was on sale: the words ran under the menu at the top and the button was cut off at the bottom. On sale there is more to say (seats, meter, Vanguard), and the hero is a fixed 800px. While a wave is on sale: WAVE 1 and the seats line are smaller, the general sentence is left out, and the hero may grow if the words still need it (narrow windows). Measured in his browser at 1568 wide: words 958px before, 761px after; at 1100 wide the hero grows to 705px. */
+@media (min-width:901px){
+body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero{height:auto}
+body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero .wl-big{font-size:clamp(3.2rem,1.6rem + 3.6vw,5.6rem)}
+body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero .wl-not{font-size:clamp(1.3rem,.9rem + 1.1vw,2rem)}
+body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero .lede{display:none}
+body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero .opens{margin-bottom:1rem}
+}
+@media (min-width:901px){body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=queue]) .hero h1{margin:.6rem 0 .8rem}}
 .raid-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:1.4rem 0}
 .raid-trio h4{font-size:clamp(1.4rem,1.1rem + 1.1vw,2rem);color:var(--text)}
 @media (max-width:900px){.raid-trio{grid-template-columns:1fr}}
