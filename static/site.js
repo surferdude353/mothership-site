@@ -259,3 +259,42 @@
   var g = document.querySelector('.hero .gate'), key = name.replace(/^(boss|fig)-/, '').replace(/-open$/, '').replace(/\d+$/, '');
   if (g) { g.style.setProperty('--hero-bg', 'url(/static/images/hero/bg-' + key + '.webp)'); g.style.setProperty('--hero-scene', 'url(/static/images/hero/scene-' + key + '.webp)'); g.style.setProperty('--hero-bg-m', 'url(/static/images/hero/bg-' + key + '-900.webp)'); }
 })();
+
+/* 2026-12-30, owner: "make it so you can sort by type rarity etc". The equipment page: search, filter and sort one list. */
+(function () {
+  var f = document.querySelector('.g-bar'), ul = document.querySelector('.g-items'); if (!f || !ul) { return; }
+  var all = [].slice.call(ul.children), count = f.querySelector('.g-count'), none = document.querySelector('.g-none'), tiers = [].slice.call(document.querySelectorAll('.t-ladder a'));
+  var el = f.elements, weapons = {};
+  [].forEach.call(el.type.querySelectorAll('optgroup[label="Weapons"] option'), function (o) { weapons[o.value] = 1; });
+  all.forEach(function (li, i) { li._i = i; li._s = li.textContent.toLowerCase(); });
+  function d(li, k) { return li.getAttribute('data-' + k); }
+  function num(li, k) { var v = d(li, k); return v === '' ? 1e9 : parseFloat(v); }
+  function run() {
+    var q = el.q.value.trim().toLowerCase(), ty = el.type.value, ti = el.tier.value, how = el.how.value, so = el.sort.value, n = 0;
+    all.slice().sort(function (a, b) {
+      var r = 0;
+      if (so === 't') { r = num(a, 't') - num(b, 't'); }
+      if (so === '-t') { r = (num(b, 't') % 7 + (d(b, 'tier') === 'none' ? -1 : 0)) - (num(a, 't') % 7 + (d(a, 'tier') === 'none' ? -1 : 0)); }
+      if (so === 'g') { r = num(a, 'g') - num(b, 'g') || num(a, 't') - num(b, 't'); }
+      if (so === 'n') { r = d(a, 'name').localeCompare(d(b, 'name')); }
+      if (so === 'l') { r = num(a, 'level') - num(b, 'level'); }
+      if (so === 'p') { r = num(a, 'price') - num(b, 'price'); }
+      return r || a._i - b._i;
+    }).forEach(function (li) { ul.appendChild(li); });
+    all.forEach(function (li) {
+      var t = d(li, 'type'), ok = (!ty || t === ty || (ty === '*w' && weapons[t])) && (!ti || d(li, 'tier') === ti) && (!how || d(li, 'how') === how) && (!q || li._s.indexOf(q) >= 0);
+      li.hidden = !ok; if (ok) { n++; }
+    });
+    count.textContent = n === all.length ? 'All ' + n + ' items' : n + ' of ' + all.length + ' items';
+    none.hidden = n > 0;
+    tiers.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-tier') === ti ? 'true' : 'false'); });
+  }
+  function clear() { el.q.value = ''; el.type.value = ''; el.tier.value = ''; el.how.value = ''; }
+  f.hidden = false;
+  f.addEventListener('input', run); f.addEventListener('change', run);
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  f.addEventListener('reset', function () { setTimeout(run, 0); });
+  tiers.forEach(function (a) { a.addEventListener('click', function () { clear(); el.tier.value = a.getAttribute('data-tier'); run(); }); });
+  [].forEach.call(document.querySelectorAll('a[data-how]'), function (a) { a.addEventListener('click', function () { clear(); el.how.value = a.getAttribute('data-how'); run(); }); });
+  run();
+})();
