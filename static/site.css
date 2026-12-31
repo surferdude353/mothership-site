@@ -932,3 +932,17 @@ body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=que
 .crew-cards div{padding:1.1rem 1.2rem 1.4rem}.crew-cards .label{margin:0 0 .2rem}.crew-cards h4{margin:0 0 .5rem;font-size:1.9rem;line-height:1.05;color:var(--text)}.crew-cards div p:last-child{margin:0;color:var(--text2)}
 @media (max-width:700px){.crew-cards{grid-template-columns:1fr}}
 
+/* the cosmetic store on the account pages (2026-12-30) */
+.acct .sheet:has(.cos-grid){max-width:76rem}
+.cos-grid{list-style:none;margin:1.6rem 0 2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem}
+.cos-grid li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);scroll-margin-top:1rem}
+.cos-grid li:target{border-color:var(--teal)}
+.cos-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:3px solid var(--teal)}
+.cos-grid div{display:flex;flex-direction:column;flex:1;padding:.9rem 1rem 1.1rem}
+.cos-grid h2{margin:0 0 .3rem;font-size:1.5rem}.cos-grid p{margin:0 0 .6rem}
+.acct .sheet .cos-kind{color:var(--text2);font-size:.86rem;margin:0 0 .2rem}
+.acct .sheet .cos-price{margin-top:auto;font-weight:700;font-size:1.15rem;color:var(--text)}
+.cos-grid form{margin:0}.cos-grid .act{width:100%;box-sizing:border-box;border-radius:6px}
+.acct .sheet .cos-own{margin:0;padding:.7rem 1rem;border:1px solid var(--teal);border-radius:6px;color:var(--teal);font-weight:700;text-align:center}
+.acct .sheet .cos-off{margin:0;color:var(--text2)}
+.cos-have{margin-left:.8rem;color:var(--text2)}
