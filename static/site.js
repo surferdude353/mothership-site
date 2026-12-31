@@ -79,7 +79,7 @@ if (location.protocol === 'http:' && /(^|\.)mothershipmmo\.com$/.test(location.h
     if (m) { m.style.width = (st.seats ? Math.round(100 * st.left / st.seats) : 0) + '%'; m.parentNode.setAttribute('aria-label', st.left + ' of ' + st.seats + ' seats left'); }
     if (st.test && STORE && !$('.testmode')) { var tb = doc.createElement('p'); tb.className = 'testmode'; tb.textContent = 'Test mode. No real money moves and nothing here is for sale yet.'; body.insertBefore(tb, body.firstChild); }
   }
-  if ($('.wave')) {
+  if ($('.wave, .cta [data-show]')) {      /* 2026-12-31: only the home page asked, so every other page said 'not open yet' while the wave was on sale */
     var miss = 0;
     var poll = function () {
       if (doc.hidden || location.protocol === 'file:' || body.classList.contains('nostore')) return;
