@@ -9,6 +9,27 @@ if (location.protocol === 'http:' && /(^|\.)mothershipmmo\.com$/.test(location.h
   var $$ = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
   var STORE = body.getAttribute('data-store') || '';      /* the store's address when this page is hosted somewhere else; empty on the store itself */
 
+  /* ---- 2026-12-31: count the visit, on our own server only. No cookie, nothing kept in the browser. ?count=off once leaves this device out. ?from=name on a link says where it stood */
+  var tell = function () {};
+  (function () {
+    if (!STORE || location.protocol !== 'https:' || navigator.webdriver) return;
+    var q = function (k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; } };
+    try { if (/^(on|off)$/.test(q('count'))) localStorage.setItem('mm-count', q('count')); if (localStorage.getItem('mm-count') === 'off') return; } catch (e) {}
+    var send = function (o) {
+      var s = Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&');
+      try { fetch(STORE + '/api/hit', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: s }).catch(function () {}); } catch (e) {}
+    };
+    var ref = ''; try { ref = doc.referrer ? new URL(doc.referrer).hostname : ''; } catch (e) {}
+    if (ref === location.hostname) ref = '';
+    send({ p: location.pathname.replace(/\.html$/, ''), r: ref, s: q('from') || q('utm_source'), g: /[?&](gclid|gbraid|wbraid|gad_source)=/.test(location.search) ? 1 : 0 });
+    tell = function (what) { send({ e: what }); };
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      if (/discord\.(gg|com)/.test(a.href)) tell('discord'); else if (/LauncherSetup|\/download\/launcher/.test(a.href)) tell('launcher');
+    });
+    doc.addEventListener('submit', function (e) { if (/\/checkout$/.test(e.target.action || '')) tell('buy'); });
+  })();
+
   /* ---- navigation: plate on scroll, dropdowns by click and keyboard, the phone menu */
   var nav = $('.nav');
   if (nav) {
@@ -186,7 +207,7 @@ if (location.protocol === 'http:' && /(^|\.)mothershipmmo\.com$/.test(location.h
       form.classList.add('busy'); say.className = 'say'; say.textContent = 'Adding you to the list...';
       fetch(STORE + '/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: 'email=' + encodeURIComponent(input.value.trim()) })
         .then(function (r) { return r.json(); })
-        .then(function (o) { var ok = o.status === 'joined' || o.status === 'already'; say.className = ok ? 'say' : 'say bad'; say.textContent = words[o.status] || words.slow; if (ok) input.value = ''; })
+        .then(function (o) { var ok = o.status === 'joined' || o.status === 'already'; say.className = ok ? 'say' : 'say bad'; say.textContent = words[o.status] || words.slow; if (ok) { input.value = ''; tell('list'); } })
         .catch(function () { say.className = 'say bad'; say.textContent = 'We could not reach the list just now. Nothing was saved. Try again in a minute.'; })
         .then(function () { form.classList.remove('busy'); });
     });
