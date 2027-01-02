@@ -946,3 +946,58 @@ body:is([data-state=open],[data-state=limited],[data-state=busy],[data-state=que
 .acct .sheet .cos-own{margin:0;padding:.7rem 1rem;border:1px solid var(--teal);border-radius:6px;color:var(--teal);font-weight:700;text-align:center}
 .acct .sheet .cos-off{margin:0;color:var(--text2)}
 .cos-have{margin-left:.8rem;color:var(--text2)}
+
+/* WHY (2027-01-02, owner, from a friend who makes games: the hook has to be front and center). The wave number was the biggest thing on the page; the hook is now, and the wave is one line under the clock */
+body[data-state] .hero h1{font-size:clamp(3rem,5.3vw,6.4rem);line-height:.92;margin:0 0 1.1rem;max-width:none}
+.hero h1 span{display:block}
+@media (min-width:901px){.hero-words{max-width:min(56rem,56%)}.hero h1 span{white-space:nowrap}}
+body[data-state] .hero .lede{display:block;font-size:clamp(1.05rem,.95rem + .4vw,1.3rem);margin-bottom:1.5rem;max-width:none;color:var(--text)}
+.hero .hero-acts{margin-bottom:clamp(1.4rem,3.4vh,2.4rem)}
+.hero .opens{margin-bottom:1rem}
+body[data-state] .hero .wl-big,body[data-state] .hero .wl-not{display:inline;font-size:clamp(1.2rem,1rem + .7vw,1.7rem);line-height:1.1;letter-spacing:.03em;filter:none;text-shadow:none;padding:0;animation:none}
+body[data-state] .hero .wl-big{background:none;color:var(--gold-hi);-webkit-text-fill-color:currentColor;margin-right:.35em}
+body[data-state] .hero .wl-not{color:var(--text)}
+.hero .wave .meter{margin-top:.7rem}
+body[data-state] .hero .wave-sub{margin:.7rem 0 0;font-size:.98rem;max-width:none;color:var(--text2)}
+.hero-code{margin:.5rem 0 0;font-size:.95rem;color:var(--text2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main>section.why,main>section.fun{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.versus{max-width:1180px;margin:clamp(1.8rem,4vw,3rem) auto 0;font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
+.why .table-wrap{padding:0}
+.versus th,.versus td{padding:1.05rem 1rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.versus tbody th{text-align:left;font-weight:600;color:var(--text);padding-left:0;white-space:normal;font-family:var(--body);text-transform:none;letter-spacing:0;font-size:1em}
+.versus thead th{font:700 clamp(1.1rem,1rem + .6vw,1.5rem)/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--text2)}
+.versus td{color:var(--mute);width:17%}
+.versus .w-yes{color:var(--text2)}
+.versus .us{color:var(--teal);background:rgba(72,245,208,.07);font-weight:700}
+.versus tbody .us{font:700 1.5em/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.versus thead .us{color:var(--teal-hi);border-top:3px solid var(--teal)}
+.giant-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.giant-words h2{font-size:clamp(2.6rem,1.6rem + 3.2vw,4.6rem);margin:.2rem 0 1rem}
+.giant-lead{font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.4;color:var(--text)}
+.giant-words ol{margin:0 0 1.4rem;padding:0 0 0 1.3rem;color:var(--text2)}
+.giant-words ol li{margin-bottom:.7rem;padding-left:.3rem}.giant-words ol li::marker{color:var(--gold);font-weight:700}.giant-words ol b{color:var(--text)}
+.giant-words>p{color:var(--text2)}.giant-words>p.giant-lead{color:var(--text)}
+/* the figure fills 5.4 to 97.3 % of its picture, top to bottom; the picture is pulled so that his feet and his head are the ends of the scale */
+.giant-art{--h:clamp(420px,47vw,720px);position:relative;height:var(--h);margin:1rem 0 3.6rem;border-bottom:2px solid var(--line-hi)}
+.giant-art img{position:absolute;bottom:calc(var(--h)*-.029);left:calc(var(--h)*-.26);height:calc(var(--h)*1.088);width:auto;max-width:none;filter:brightness(1.25) contrast(1.05) drop-shadow(0 0 26px rgba(72,245,208,.28))}
+.marks-up{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.marks-up li{position:absolute;right:0;bottom:var(--up);width:40%;border-bottom:1px dashed rgba(232,184,92,.6);text-align:right;padding-bottom:.25rem;line-height:1.15}
+.marks-up b{display:block;font:700 clamp(1.3rem,1rem + 1.3vw,2.2rem)/1 var(--display);color:var(--gold-hi)}
+.marks-up span{font-size:.88rem;color:var(--text2)}
+.marks-up .known{border-color:var(--line-hi);width:34%}.marks-up .known b{color:var(--text2);font-size:clamp(1.1rem,.9rem + .8vw,1.6rem)}
+.marks-up li.you{border:0;width:30%;padding:0;bottom:-3rem}.marks-up .you b{color:var(--teal);font-size:clamp(1.1rem,.9rem + .8vw,1.6rem)}.marks-up .you span{color:var(--teal)}.marks-up .you::before{content:"";position:absolute;right:1rem;bottom:3rem;width:2px;height:calc(var(--h)*.006);background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.fun-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.8rem);margin:clamp(1.8rem,4vw,3rem) 0 clamp(1.6rem,3vw,2.6rem)}
+.fun-card{background:var(--panel);border:1px solid var(--line)}
+.fun-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fun-card>div{padding:1.3rem 1.4rem 1.5rem}
+.fun-card h3{font-size:clamp(1.55rem,1.3rem + .8vw,2.1rem);margin-bottom:.6rem}
+.fun-card p{margin:0;color:var(--text2)}
+.fit .marks{margin-top:1rem}
+.nots li::before{filter:grayscale(1) brightness(.8)}
+.cta-hook{font:700 clamp(1.3rem,1.1rem + .8vw,1.8rem)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .7rem;color:var(--bone)}
+.cta-hook a{font:600 .95rem var(--body);text-transform:none;letter-spacing:0;white-space:nowrap}
+@media (max-width:1000px){.giant-in{grid-template-columns:1fr}.fun-row{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fun-row{grid-template-columns:1fr}.giant-art{--h:100vw}.marks-up span{font-size:.76rem}
+  .hero .status{font-size:.72rem;letter-spacing:.06em;gap:.4rem;flex-wrap:nowrap;white-space:nowrap}.hero .status .status-state{display:none!important}
+  .versus{font-size:.92rem}.versus th,.versus td{padding:.8rem .35rem}.versus thead th{font-size:.92rem}.versus td{width:19%}.versus tbody .us{font-size:1.3em}.hero h1{font-size:clamp(2.5rem,12.4vw,4rem)}}
