@@ -400,7 +400,7 @@ main>section.cta{max-width:none;padding:0;margin-top:clamp(4rem,9vw,8rem);backgr
 .tile-words span{color:var(--text2);font-size:.98rem;max-width:40ch}
 .tile-words b::after{content:"";display:block;width:3rem;height:2px;margin-top:.6rem;background:var(--teal);transition:width .3s}
 .tile:hover .tile-words b::after{width:6rem}
-.tile-0{grid-column:span 7}.tile-1{grid-column:span 5}.tile-2{grid-column:span 4}.tile-3{grid-column:span 4}.tile-4{grid-column:span 4}.tile-5{grid-column:span 12;min-height:clamp(180px,16vw,260px)}
+.tile-0{grid-column:span 7}.tile-1{grid-column:span 5}.tile-2{grid-column:span 4}.tile-3{grid-column:span 4}.tile-4{grid-column:span 4}.tile-5{grid-column:span 12;min-height:clamp(180px,16vw,260px)}.tile-6,.tile-7{grid-column:span 6}
 
 /* ---- entrances: only when the script is there, and only where motion is welcome */
 
