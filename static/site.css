@@ -1001,3 +1001,19 @@ main>section.why,main>section.fun{max-width:var(--max);margin-inline:auto;paddin
 @media (max-width:640px){.fun-row{grid-template-columns:1fr}.giant-art{--h:100vw}.marks-up span{font-size:.76rem}
   .hero .status{font-size:.72rem;letter-spacing:.06em;gap:.4rem;flex-wrap:nowrap;white-space:nowrap}.hero .status .status-state{display:none!important}
   .versus{font-size:.92rem}.versus th,.versus td{padding:.8rem .35rem}.versus thead th{font-size:.92rem}.versus td{width:19%}.versus tbody .us{font-size:1.3em}.hero h1{font-size:clamp(2.5rem,12.4vw,4rem)}}
+
+/* THE WHOLE SITE LIKE THE HOME PAGE (2027-01-02 09:50, owner). Each page: its own hook, two buttons, three facts, then the detail; three ways on at the end */
+main>section.page-head-big{min-height:clamp(460px,62vh,640px)}
+.page-head-big h1{font-size:clamp(2.6rem,1.3rem + 4vw,5.4rem);line-height:.93;max-width:17ch}
+.page-head-big .lede{max-width:62rem;font-size:clamp(1.05rem,.95rem + .4vw,1.3rem);color:var(--text)}
+.page-head-big .hero-acts{margin:1.5rem 0 0}
+main>section.facts{max-width:none;margin:0;padding:clamp(2.6rem,5vw,4.5rem) 0 0}
+.facts-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3.4vw,3.6rem)}
+.facts-in>div{border-top:3px solid var(--teal);padding-top:1.2rem}
+.fact-n{font:700 clamp(3.2rem,2rem + 4vw,6rem)/.9 var(--display);color:var(--gold-hi);text-transform:uppercase;letter-spacing:-.005em;margin:0;white-space:nowrap}
+main .facts-in h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.2rem);margin:.35rem 0 .7rem}
+.facts-in p:last-child{color:var(--text2);margin:0;max-width:40ch}
+.boss-note{color:var(--text2);text-align:center;margin:0 auto 1.6rem}
+main>section.onward{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad);padding-bottom:clamp(3rem,6vw,5rem)}
+@media (max-width:800px){.facts-in{grid-template-columns:1fr}.fact-n{font-size:clamp(3.2rem,15vw,4.6rem)}}
+@media (min-width:641px) and (max-width:1300px){.hero .status{font-size:.82rem;letter-spacing:.07em;gap:.5rem;flex-wrap:nowrap;white-space:nowrap}}
